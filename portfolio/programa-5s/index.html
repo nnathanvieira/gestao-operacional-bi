@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d33"><title>Programa 5S · Nathan Vieira</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.55 system-ui,sans-serif;color:#101d33;background:#f4f7fa;--ink:#101d33;--shade:#475873;--line:#d9e1ec;--accent:#8af1cd}
+body{max-width:1080px;margin:auto;padding:0 24px 32px}
+a{color:inherit;text-underline-offset:.25em}
+nav,footer,.row,.tools,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{padding:22px 0;font-weight:650;font-size:.94rem}
+nav a:first-child{text-decoration:none;display:flex;align-items:center;gap:10px}
+nav span{display:inline-grid;place-items:center;background:var(--ink);border-radius:12px;color:#8af1cd;width:42px;height:42px;letter-spacing:-2px;font-size:1.18rem;padding-right:2px}
+footer{margin-top:32px;border-top:1px solid var(--line);color:var(--shade)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong{line-height:1.14;letter-spacing:-.035em}
+h1{font-size:clamp(2.1rem,5vw,3.75rem);margin:10px 0 16px}
+h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 18px}
+h3{font-size:1.17rem;margin:0 0 9px}
+p{color:var(--shade);max-width:75ch}
+.kicker{font-size:.79rem;text-transform:uppercase;letter-spacing:.11em;font-weight:730}
+.intro{border-radius:24px;padding:clamp(22px,4vw,44px);background:var(--accent)}
+.intro p{color:var(--ink);font-size:1.08rem;max-width:62ch}
+.grid,.stats,.details{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+.stats div{background:white;padding:20px;border:1px solid var(--line);border-radius:18px}
+.stats strong{display:block;font-size:clamp(1.7rem,4.2vw,2.7rem);margin-bottom:8px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stats span,.note{font-size:.93rem;color:var(--shade)}
+.note{margin-top:12px}
+.grid a{display:block;border-radius:16px;transition:transform .2s,box-shadow .2s}
+.grid a:hover{transform:translateY(-3px);box-shadow:0 10px 24px #13233c15}
+img{display:block;width:100%}
+header{margin-bottom:26px}
+header p{font-size:1.12rem;margin:22px 0}
+.bar{margin:26px 0 14px}
+.bar h2{margin:0}
+button,.button{border:1px solid #aebed1;background:white;padding:10px 17px;min-height:44px;font:inherit;line-height:1.35;font-weight:630;cursor:pointer;color:var(--ink);text-decoration:none;border-radius:13px;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.button:hover{border-color:var(--ink);box-shadow:0 2px 6px #16233524}
+button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #1764d4;outline-offset:4px}
+.tools{justify-content:flex-start;gap:8px}
+.panel{padding:clamp(16px,3vw,30px);border-radius:22px;background:white;border:1px solid var(--line);margin-top:18px}
+.panel>p{margin-bottom:20px}
+.panel .stats div{background:#f5f8fc;border:none}
+.meter{height:10px;border-radius:10px;background:#e1e7f1;margin-bottom:18px;overflow:hidden}
+.meter i{display:block;background:var(--ink);height:100%;border-radius:inherit}
+.row{border-top:1px solid var(--line);padding:16px 0}
+.row p{font-size:.95rem;margin-top:4px}
+.row b{font-variant-numeric:tabular-nums}
+label{cursor:pointer;display:flex;gap:12px;align-items:center}
+input{height:22px;width:22px;accent-color:var(--ink);flex:none}
+.flag{display:inline-block;padding:5px 11px;background:var(--accent);border-radius:8px;font-weight:680;font-size:.92rem}
+.help{padding:18px;background:#edf3fa;border-radius:15px;margin-top:10px}
+.details{margin:32px 0;gap:24px}
+.details p{margin-top:8px}
+.details article{border-top:3px solid var(--accent);padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:640px){body{padding:0 14px 24px}.grid,.details{grid-template-columns:1fr}.stats{gap:8px;grid-template-columns:1fr}.stats div{display:flex;align-items:center;gap:14px;padding:14px}.stats strong{margin:0;min-width:85px;font-size:1.56rem}.row{gap:10px}.bar{gap:16px}.tools button{font-size:.93rem;padding:10px 12px}nav,footer{font-size:.84rem}header p{font-size:1rem}h1{overflow-wrap:anywhere}.grid{gap:12px}.intro p{font-size:1rem}.panel .row .tools{flex:1 0 100%}.row .tools button{flex:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head>
+<body style="--accent:#FFC892"><nav><a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/"><span>NV</span> Nathan Vieira</a><a href="https://github.com/nnathanvieira">Perfil no GitHub ↗</a></nav>
+<main><section class="intro"><div class="kicker">03 / MELHORIA CONTÍNUA</div><h1>Programa 5S</h1><p>A área deixou de inspecionar ou não estava prevista na escala?</p></section><div class="bar"><div class="kicker">Demonstração · Dados fictícios</div><div class="tools"><button data-key="all" aria-pressed="true">Todos</button><button data-key="0" aria-pressed="false">Turno A</button><button data-key="1" aria-pressed="false">Turno B</button></div></div>
+<section class="panel"><h2>Cobertura por área</h2><p>Alterne entre os turnos e veja quais inspeções ficaram pendentes.</p><div class="stats" id="stats" aria-live="polite"></div><div id="progress"></div><div id="list"></div><div id="insight" class="help" role="status"></div></section><p class="note">Simulação local. Nenhuma alteração é enviada ou salva.</p><section class="details"><article><h3>Minha atuação</h3><p>Mapeei como a escala, os registros de inspeção e o painel de acompanhamento se relacionam. Trabalhei na automação de atualizações e na identificação de pendências por área e turno.</p></article><article><h3>Decisão de projeto</h3><p>A primeira decisão foi definir a unidade de controle. Uma inspeção esperada precisa corresponder a uma área e a um período de funcionamento. Um segundo envio no mesmo intervalo não cobre a ausência de outra área.</p></article><article><h3>O que mudou</h3><p>A conferência distingue falhas de cadastro, registros repetidos e rotinas realmente pendentes. Essa separação orienta a conversa com a equipe responsável.</p></article><article><h3>Como avaliar</h3><p>Cobertura das inspeções previstas, atrasos de atualização e ocorrências de duplicidade.</p></article></section><div class="bar"><b>AppSheet · Apps Script · Looker Studio</b><a class="button primary" href="https://github.com/nnathanvieira/nnathanvieira/tree/main/projetos/programa-5s">Ver o projeto no GitHub ↗</a></div></main><footer><a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/">← Todos os projetos</a><a href="https://github.com/nnathanvieira">github.com/nnathanvieira</a></footer>
+<script>
+"use strict"
+const list=document.querySelector('#list')
+const insight=document.querySelector('#insight')
+let filter='all'
+const decimal=n=>Number(n.toFixed(1)).toLocaleString('pt-BR')
+const percent=(n,d)=>decimal(100*n/d)+'%'
+const row=(name,desc,controls)=>'<div class="row"><div><b>'+name+'</b><p>'+desc+'</p></div><div class="tools">'+controls+'</div></div>'
+const flag=label=>'<span class="flag">'+label+'</span>'
+const button=(label,key,primary,name)=>'<button aria-label="'+label+' · '+name+'" class="'+(primary?'primary':'')+'" data-key="'+key+'">'+label+'</button>'
+function summary(items){
+  document.querySelector('#stats').innerHTML=items.map(([value,label])=>'<div><strong>'+value+'</strong><span>'+label+'</span></div>').join('')
+}
+function meter(n,total){
+  document.querySelector('#progress').innerHTML='<div class="meter"><i style="width:'+100*n/total+'%"></i></div>'
+}
+const areas=['Oficina','Estoque','Expedição','Montagem']
+const shifts=[[[1,1,1,1],[1,0,2,1]],[[1,1,0,1],[1,1,0,1]]]
+function render(){
+  const plan=[0,0,0,0], count=[0,0,0,0], extra=[0,0,0,0]
+  shifts.forEach(([expected,sent],s)=>{
+    if(filter!=='all'&&Number(filter)!==s)return
+    areas.forEach((_,i)=>{
+      plan[i]+=expected[i]
+      count[i]+=Math.min(sent[i],expected[i])
+      extra[i]+=Math.max(0,sent[i]-expected[i])
+    })
+  })
+  const sum=a=>a.reduce((x,y)=>x+y,0),total=sum(plan),done=sum(count)
+  summary([[percent(done,total),'Cobertura'],[done+' de '+total,'Inspeções atendidas'],[total-done,'Pendentes']])
+  meter(done,total)
+  list.innerHTML=areas.map((name,i)=>row(name,plan[i]?count[i]+' de '+plan[i]+' previstas'+(extra[i]?' · 1 repetição':''):'Sem atividade prevista',flag(!plan[i]?'Fora da escala':count[i]===plan[i]?'Em dia':'Pendente'))).join('')
+  insight.textContent=filter==='1'?'A expedição não estava prevista neste turno e fica fora do cálculo.':'O envio repetido na expedição não cobre a inspeção que falta no estoque. Contar apenas formulários recebidos esconderia a pendência.'
+}
+document.addEventListener('click',event=>{
+  const target=event.target.closest('button[data-key]')
+  if(!target)return
+  const key=target.dataset.key
+  if(target.hasAttribute('aria-pressed')){
+    filter=key
+    document.querySelectorAll('button[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',String(b===target)))
+    render()
+  } else change(key)
+})
+render()
+</script></body></html>

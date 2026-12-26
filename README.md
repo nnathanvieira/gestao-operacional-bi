@@ -1,3 +1,9 @@
+[← Nathan Vieira](https://github.com/nnathanvieira) · [Portfólio interativo](https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/)
+
+[![Gestão industrial](assets/capa-nv.svg)](https://nnathanvieira.github.io/gestao-operacional-bi/demo/dashboard_demo.html)
+
+**[Abrir painel interativo →](https://nnathanvieira.github.io/gestao-operacional-bi/demo/dashboard_demo.html)** · [Análise crítica](https://nnathanvieira.github.io/gestao-operacional-bi/demo/analise_critica.html)
+
 # Calendário Fabril e Dashboard de Produção
 
 **Case de Business Intelligence industrial com Power BI, Power Query, DAX, Excel/VBA e visuais HTML.**
@@ -20,8 +26,6 @@ A solução permite investigar perguntas como:
 - como manutenção e paradas afetaram a meta proporcional.
 
 ## Demonstração
-
-[Abrir dashboard de Produção](https://nnathanvieira.github.io/gestao-operacional-bi/demo/dashboard_demo.html) · [Abrir Análise Crítica](https://nnathanvieira.github.io/gestao-operacional-bi/demo/analise_critica.html)
 
 A demonstração reproduz a mesma composição do visual HTML Content usado no Power BI. São onze páginas interligadas, com filtros por período, setor, máquina, turno, ordem, item, grupo e funcionário. Todo o conteúdo publicado é sintético.
 
@@ -81,6 +85,7 @@ O modelo usa dimensões conformadas para data, ordem, item, máquina, turno, mol
 ## Estrutura
 
 ```text
+portfolio/                 vitrine independente com simulações públicas
 demo/
   dashboard_demo.html       operação e produção
   analise_critica.html      capacidade, alertas e auditoria
