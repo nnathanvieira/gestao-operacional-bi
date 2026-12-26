@@ -1,112 +1,126 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d33"><title>Central da Qualidade · Nathan Vieira</title>
-<style>*{box-sizing:border-box}
-:root{font:16px/1.55 system-ui,sans-serif;color:#101d33;background:#f4f7fa;--ink:#101d33;--shade:#475873;--line:#d9e1ec;--accent:#8af1cd}
-body{max-width:1080px;margin:auto;padding:0 24px 32px}
-a{color:inherit;text-underline-offset:.25em}
-nav,footer,.row,.tools,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-nav,footer{padding:22px 0;font-weight:650;font-size:.94rem}
-nav a:first-child{text-decoration:none;display:flex;align-items:center;gap:10px}
-nav span{display:inline-grid;place-items:center;background:var(--ink);border-radius:12px;color:#8af1cd;width:42px;height:42px;letter-spacing:-2px;font-size:1.18rem;padding-right:2px}
-footer{margin-top:32px;border-top:1px solid var(--line);color:var(--shade)}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,strong{line-height:1.14;letter-spacing:-.035em}
-h1{font-size:clamp(2.1rem,5vw,3.75rem);margin:10px 0 16px}
-h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 18px}
-h3{font-size:1.17rem;margin:0 0 9px}
-p{color:var(--shade);max-width:75ch}
-.kicker{font-size:.79rem;text-transform:uppercase;letter-spacing:.11em;font-weight:730}
-.intro{border-radius:24px;padding:clamp(22px,4vw,44px);background:var(--accent)}
-.intro p{color:var(--ink);font-size:1.08rem;max-width:62ch}
-.grid,.stats,.details{display:grid;gap:16px;grid-template-columns:1fr 1fr}
-.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
-.stats div{background:white;padding:20px;border:1px solid var(--line);border-radius:18px}
-.stats strong{display:block;font-size:clamp(1.7rem,4.2vw,2.7rem);margin-bottom:8px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.stats span,.note{font-size:.93rem;color:var(--shade)}
-.note{margin-top:12px}
-.grid a{display:block;border-radius:16px;transition:transform .2s,box-shadow .2s}
-.grid a:hover{transform:translateY(-3px);box-shadow:0 10px 24px #13233c15}
-img{display:block;width:100%}
-header{margin-bottom:26px}
-header p{font-size:1.12rem;margin:22px 0}
-.bar{margin:26px 0 14px}
-.bar h2{margin:0}
-button,.button{border:1px solid #aebed1;background:white;padding:10px 17px;min-height:44px;font:inherit;line-height:1.35;font-weight:630;cursor:pointer;color:var(--ink);text-decoration:none;border-radius:13px;display:inline-flex;align-items:center;justify-content:center}
-button:hover,.button:hover{border-color:var(--ink);box-shadow:0 2px 6px #16233524}
-button[aria-pressed=true],.primary{background:var(--ink);border-color:var(--ink);color:white}
-:focus-visible{outline:3px solid #1764d4;outline-offset:4px}
-.tools{justify-content:flex-start;gap:8px}
-.panel{padding:clamp(16px,3vw,30px);border-radius:22px;background:white;border:1px solid var(--line);margin-top:18px}
-.panel>p{margin-bottom:20px}
-.panel .stats div{background:#f5f8fc;border:none}
-.meter{height:10px;border-radius:10px;background:#e1e7f1;margin-bottom:18px;overflow:hidden}
-.meter i{display:block;background:var(--ink);height:100%;border-radius:inherit}
-.row{border-top:1px solid var(--line);padding:16px 0}
-.row p{font-size:.95rem;margin-top:4px}
-.row b{font-variant-numeric:tabular-nums}
-label{cursor:pointer;display:flex;gap:12px;align-items:center}
-input{height:22px;width:22px;accent-color:var(--ink);flex:none}
-.flag{display:inline-block;padding:5px 11px;background:var(--accent);border-radius:8px;font-weight:680;font-size:.92rem}
-.help{padding:18px;background:#edf3fa;border-radius:15px;margin-top:10px}
-.details{margin:32px 0;gap:24px}
-.details p{margin-top:8px}
-.details article{border-top:3px solid var(--accent);padding-top:16px}
-[hidden]{display:none!important}
-@media(max-width:640px){body{padding:0 14px 24px}.grid,.details{grid-template-columns:1fr}.stats{gap:8px;grid-template-columns:1fr}.stats div{display:flex;align-items:center;gap:14px;padding:14px}.stats strong{margin:0;min-width:85px;font-size:1.56rem}.row{gap:10px}.bar{gap:16px}.tools button{font-size:.93rem;padding:10px 12px}nav,footer{font-size:.84rem}header p{font-size:1rem}h1{overflow-wrap:anywhere}.grid{gap:12px}.intro p{font-size:1rem}.panel .row .tools{flex:1 0 100%}.row .tools button{flex:auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head>
-<body style="--accent:#8AF1CD"><nav><a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/"><span>NV</span> Nathan Vieira</a><a href="https://github.com/nnathanvieira">Perfil no GitHub ↗</a></nav>
-<main><section class="intro"><div class="kicker">01 / GOVERNANÇA</div><h1>Central da Qualidade</h1><p>Quem ainda precisa corrigir o processo?</p></section><div class="bar"><div class="kicker">Demonstração · Dados fictícios</div><div class="tools"><button data-key="reset">Reiniciar</button></div></div>
-<section class="panel"><h2>Identificação de prateleiras</h2><p>Aprove uma evidência, solicite um ajuste e acompanhe o efeito de cada decisão na fila.</p><div class="stats" id="stats" aria-live="polite"></div><div id="progress"></div><div id="list"></div><div id="insight" class="help" role="status"></div></section><p class="note">Simulação local. Nenhuma alteração é enviada ou salva.</p><section class="details"><article><h3>Minha atuação</h3><p>Acompanhei a rotina de auditoria e desenvolvi uma central que reúne prazos, responsáveis e evidências. A liderança registra a correção pelo celular. A equipe de qualidade pode aprovar o envio ou devolver uma orientação específica na mesma tela.</p></article><article><h3>Decisão de projeto</h3><p>Uma mesma correção pode envolver várias pessoas. Separei o registro individual do encerramento coletivo para que a primeira resposta não esconda uma pendência.</p></article><article><h3>O que mudou</h3><p>A gestão passou a distinguir quem precisa agir de quem já enviou a evidência e aguarda análise. O histórico de revisões permite conferir o que mudou entre os envios.</p></article><article><h3>Como avaliar</h3><p>Tempo até a validação, devoluções para ajuste e recorrência do desvio após a conclusão.</p></article></section><div class="bar"><b>Apps Script · JavaScript · Google Sheets</b><a class="button primary" href="https://github.com/nnathanvieira/nnathanvieira/tree/main/projetos/central-da-qualidade">Ver o projeto no GitHub ↗</a></div></main><footer><a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/">← Todos os projetos</a><a href="https://github.com/nnathanvieira">github.com/nnathanvieira</a></footer>
-<script>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central da Qualidade · Nathan Vieira</title><style>
+:root{--ink:#252936;--c:#c4361a;--soft:#fff0e9;--bg:#f6f7f9;--mut:#526178;--line:#dfe5eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:4px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d8dfe6;background:#fff;border-radius:11px;padding:10px 14px;min-height:43px;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:650}button:hover,select:hover{border-color:var(--c)}button:disabled{opacity:.55;cursor:default}button.on,.main{background:var(--c);color:white;border-color:var(--c)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #3a80c9;outline-offset:3px}
+header,.flex,.spread,footer,.line,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,.line,footer,header{justify-content:space-between}header{padding:15px 0}header b{font-size:20px;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}header i{display:grid;place-items:center;background:var(--c);border-radius:13px;color:white;width:40px;height:40px}header svg,nav svg{width:21px;height:21px;vertical-align:middle}header a,footer{font-size:14px;font-weight:650}.bound{max-width:1190px;margin:auto;padding:0 28px}
+nav{gap:4px;padding:5px;border:1px solid var(--line);background:white;border-radius:16px}nav button{background:none;border:0;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;font-size:14px;flex:auto}nav button.on{background:var(--soft);color:var(--c)}main{min-height:480px;margin-top:25px}h1,h2,h3,p{margin:0}h1,h2,h3,strong{letter-spacing:-.035em;line-height:1.18}h1{font-size:clamp(26px,4vw,36px)}h2{font-size:20px;margin-bottom:12px}h3{font-size:17px}p,small,footer{color:var(--mut)}small{font-size:13px}.pill,.eyebrow{color:var(--c);font-size:13px;font-weight:720}.pill{display:inline-flex;border-radius:8px;padding:5px 10px;background:var(--soft)}.eyebrow{display:block;letter-spacing:.09em;text-transform:uppercase;margin:0 0 7px}
+.stats,.pair,.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;align-items:start}.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0;align-items:stretch}.card,.stats>*{background:white;border:1px solid var(--line);box-shadow:0 4px 12px #18274104;border-radius:18px;padding:21px;min-width:0}.stats>*{text-align:left;display:flex;flex-direction:column;gap:6px;padding:17px;font-size:14px;font-weight:540;overflow-wrap:anywhere}.stats strong{font-size:clamp(23px,3vw,31px)}.stats .on,.spot{color:white;background:var(--c);border-color:var(--c)}.spot small,.spot p,.on small{color:inherit}.line{padding:15px 0;border-top:1px solid var(--line)}.line:last-child{padding-bottom:0}.line>div:first-child{flex:1;min-width:125px}.line p{font-size:14px;margin-top:4px}.stack{display:grid;gap:14px;margin-top:16px}.box{margin-top:16px;background:var(--soft);border-radius:14px;color:var(--ink);padding:15px 18px;line-height:1.55}.box b{color:var(--c)}.bar{background:#e9edf2;height:9px;border-radius:9px;overflow:hidden;margin-top:9px}.bar div{height:100%;border-radius:inherit;background:var(--c)}.good{color:#09674d;background:#e1f6ed}.warn{color:#9c421e;background:#ffefe1}.bad{color:#b2313e;background:#ffeded}
+.chart{width:100%;display:block;height:auto;font:600 14px system-ui;color:var(--mut)}.cols{display:flex;gap:12px;align-items:center}.cols>div{flex:auto}.ring{width:110px;height:110px;flex:none;position:relative;border-radius:50%;display:grid;place-items:center}.ring b{display:grid;place-items:center;background:white;border-radius:50%;width:80%;height:80%;font-size:23px;letter-spacing:-.06em}.tile{border-radius:12px;padding:12px 14px;background:var(--bg);margin:14px 0}
+textarea{resize:vertical;width:100%;display:block;margin-top:6px}label{display:flex;align-items:center;gap:10px}input[type=checkbox]{min-height:0;accent-color:var(--c);height:22px;width:22px}input[type=number]{width:140px}summary{font-weight:680}details[open]>summary{margin-bottom:12px}footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 30px}.sub{font-size:14px;margin-top:7px}.empty{padding:26px;text-align:center}.notice{font-size:13px;font-weight:600}#notice:not(:empty){padding:12px;background:var(--soft);border-radius:12px;margin-top:14px;color:var(--c)}.filters{margin:16px 0}.filters button{font-size:14px}.mini{font-size:13px;min-height:36px;padding:7px 12px}.label{font-size:13px;display:block;color:var(--mut)}.pair .card{height:100%}.wrap{overflow-wrap:anywhere}
+@media(max-width:780px){.bound{padding:0 14px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}nav button{font-size:13px;padding:7px;gap:5px}nav svg{width:17px;flex:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats>*{padding:13px;font-size:13px}.card{padding:16px}.columns,.pair{grid-template-columns:1fr;gap:12px}header{gap:12px}header b{font-size:18px}main{margin-top:20px}.ring{width:90px;height:90px}.ring b{font-size:19px}footer{font-size:13px}.flex{gap:7px}.line{gap:8px}input,select,textarea{font-size:16px}.chart{font-size:16px}.filters button{padding:8px 11px}.cols{flex-wrap:wrap}}
+@media(max-width:365px){.stats strong{font-size:20px}nav button{font-size:12px}.bound{padding:0 10px}}
+</style></head>
+<body><div class="bound"><header><b><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2a10 10 0 1 0 .01 0 M7 12l3 3 7-7"/></svg></i>Central da Qualidade</b><div class="flex"><a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/">← Portfólio</a><span class="pill">Dados fictícios</span><button type="button" data-action="reset" class="mini">Reiniciar</button></div></header>
+<nav aria-label="Seções"><button type="button" data-action="tab-0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16v18H4z M8 9l3 3 5-5 M8 16h8"/></svg>Ações da auditoria</button><button type="button" data-action="tab-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 19V5 M4 19h17 M9 15v-4 M14 15V6 M19 15V9"/></svg>Acompanhamento das ações</button><button type="button" data-action="tab-2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17l6-7 4 3 7-8 M15 5h5v5"/></svg>Gemba e Auditoria</button><button type="button" data-action="tab-3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Como somos auditados</button></nav><div id="notice" role="status"></div>
+<main id="screen"></main>
+<footer><span>Simulação independente · As alterações são temporárias.</span><a href="https://github.com/nnathanvieira/central-da-qualidade">Decisões do projeto ↗</a></footer></div><script>
 "use strict"
-const list=document.querySelector('#list')
-const insight=document.querySelector('#insight')
-let filter='all'
-const decimal=n=>Number(n.toFixed(1)).toLocaleString('pt-BR')
-const percent=(n,d)=>decimal(100*n/d)+'%'
-const row=(name,desc,controls)=>'<div class="row"><div><b>'+name+'</b><p>'+desc+'</p></div><div class="tools">'+controls+'</div></div>'
-const flag=label=>'<span class="flag">'+label+'</span>'
-const button=(label,key,primary,name)=>'<button aria-label="'+label+' · '+name+'" class="'+(primary?'primary':'')+'" data-key="'+key+'">'+label+'</button>'
-function summary(items){
-  document.querySelector('#stats').innerHTML=items.map(([value,label])=>'<div><strong>'+value+'</strong><span>'+label+'</span></div>').join('')
+const $=s=>document.querySelector(s)
+const fmt=n=>Number(n.toFixed(1)).toLocaleString('pt-BR')
+const rate=(a,b)=>b?fmt(100*a/b)+'%':'—'
+const money=n=>'R$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:2})
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const btn=(k,t,css='')=>'<button type="button" data-action="'+k+'" class="'+css+'">'+t+'</button>'
+const pill=(s,c='')=>'<span class="pill '+c+'">'+s+'</span>'
+const flex=(s,c='')=>'<div class="flex '+c+'">'+s+'</div>'
+const card=(title,s,c='')=>'<section class="card '+c+'">'+(title?'<h2>'+title+'</h2>':'')+s+'</section>'
+const grid=(s,c='pair')=>'<div class="'+c+'">'+s+'</div>'
+const note=s=>'<div class="box">'+s+'</div>'
+const row=(h,d,r)=>'<div class="line"><div><b>'+h+'</b>'+(d?'<p>'+d+'</p>':'')+'</div>'+r+'</div>'
+const bar=(n,m)=>'<div class="bar"><div style="width:'+Math.max(0,Math.min(100,100*n/(m||1)))+'%"></div></div>'
+const ring=(a,b)=>'<div class="ring" style="background:conic-gradient(var(--c) '+(b?100*a/b:0)+'%,#e8edf1 0)"><b>'+rate(a,b)+'</b></div>'
+const heading=(title,sub,extra='')=>'<div class="spread"><div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+extra+'</div>'
+const stat=items=>grid(items.map(([label,value,desc,action,on],i)=>{
+ const content=label+'<strong>'+value+'</strong>'+(desc?'<small>'+desc+'</small>':'')
+ return action?btn(action,content,on?'on':''):'<div class="'+(i?'':'spot')+'">'+content+'</div>'
+}).join(''),'stats')
+const chips=(key,labels,active)=>flex(labels.map((t,i)=>btn(key+'-'+i,t,active===i?'on':'')).join(''),'filters')
+const lineChart=(labels,values,unit='')=>{
+ const hi=Math.max(...values),lo=Math.min(...values),x=i=>46+i*392/(values.length-1),y=v=>140-88*(v-lo)/Math.max(1,hi-lo)
+ const line=values.map((v,i)=>x(i)+','+y(v)).join(' ')
+ return '<svg class="chart" role="img" aria-label="'+labels.map((l,i)=>l+' '+fmt(values[i])+unit).join(', ')+'" viewBox="0 0 484 192"><path d="M30 50H454 M30 100H454 M30 150H454" stroke="var(--line)"/><polygon points="46,150 '+line+' 438,150" fill="var(--soft)"/><polyline fill="none" stroke="var(--c)" stroke-linejoin="round" stroke-width="4" points="'+line+'"/>'+values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="6" fill="var(--c)" stroke="white" stroke-width="2"/><text text-anchor="middle" x="'+x(i)+'" y="'+(y(v)-16)+'" fill="var(--ink)">'+fmt(v)+unit+'</text><text x="'+x(i)+'" text-anchor="middle" y="178" fill="currentColor">'+labels[i]+'</text>').join('')+'</svg>'
 }
-function meter(n,total){
-  document.querySelector('#progress').innerHTML='<div class="meter"><i style="width:'+100*n/total+'%"></i></div>'
+let view=0,message=''
+function go(k){
+ const [a,b,c]=k.split('-')
+ message=''
+ if(a==='reset'){location.reload();return}
+ if(a==='tab'){view=+b;window.scrollTo(0,0)}
+ else update(a,+b,+c)
+ render()
 }
-const tasks = [
-  ['Posto A', 'Identificação das prateleiras conferida em campo.'],
-  ['Posto B', 'Fotos das etiquetas após a reorganização.'],
-  ['Posto C', 'Lista de presença do treinamento. Falta mostrar a mudança no posto.']
-]
-let status = ['Aprovado','Em análise','Em análise']
 function render(){
-  const done=status.filter(v=>v==='Aprovado').length
-  const queue=status.filter(v=>v==='Em análise').length
-  summary([[done+'/3','Retornos aprovados'],[queue,'Em análise'],[3-queue-done,'Para ajuste']])
-  meter(done,3)
-  list.innerHTML=tasks.map(([name,desc],i)=>row(name,desc,status[i]==='Em análise'?
-    button('Aprovar','ok'+i,true,name)+button('Pedir ajuste','edit'+i,false,name):
-    status[i]==='Para ajuste'?button('Simular reenvio','send'+i,false,name):flag('Aprovado'))).join('')
-  insight.textContent=done===3?'Ação concluída. Todos os postos tiveram o retorno aprovado.': 'Ação aberta. Ainda faltam '+(3-done)+' de 3 aprovações. Verifique se a evidência mostra a mudança no posto de trabalho.'
+ document.querySelectorAll('nav button').forEach((el,i)=>{el.className=view===i?'on':'';el.setAttribute('aria-pressed',view===i)})
+ $('#screen').innerHTML=screenView()
+ $('#notice').textContent=message
 }
-function change(key){
-  if(key==='reset'){status=['Aprovado','Em análise','Em análise'];tasks[2][1]='Lista de presença do treinamento. Falta mostrar a mudança no posto.';tasks[1][1]='Fotos das etiquetas após a reorganização.';tasks[0][1]='Identificação das prateleiras conferida em campo.'}
-  else {
-    const i=Number(key.slice(-1))
-    if(key.startsWith('send'))tasks[i][1]='Novo envio com foto do local e identificação corrigida.'
-    status[i]=key.startsWith('ok')?'Aprovado':key.startsWith('edit')?'Para ajuste':'Em análise'
-  }
-  render()
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)go(b.dataset.action)})
+const people=['Liderança A','Liderança B','Liderança C']
+const states=['Aguardando envio','Em validação','Concluída','Para ajuste']
+const actions=[
+ {title:'Identificar as posições de armazenagem',area:'Estoque',week:'S12',due:'22 mar',issue:'Duas posições estavam sem identificação. Materiais de destinos diferentes ficaram no mesmo espaço.',target:'Sinalizar as posições e conferir se os materiais correspondem às etiquetas.',s:[2,1,1],notes:['Posições identificadas e conferidas.','Instalamos as etiquetas e conferimos cada posição ao fim do turno.','Orientei a equipe na reunião de abertura.'],proof:[1,1,0],feedback:['','','']},
+ {title:'Separar volumes por destino',area:'Expedição',week:'S12',due:'24 mar',issue:'Duas rotas compartilhavam a mesma posição na preparação da carga.',target:'Demarcar uma posição por rota e conferir o destino antes do carregamento.',s:[0,2,0],notes:['','Identificamos as duas rotas no piso.',''],proof:[0,1,0],feedback:['','','']}
+]
+let progress=0,filter=1,role=0,kind=0,period=0
+const entries=()=>actions.flatMap((t,i)=>t.s.map((s,j)=>({s,t,i,j}))).filter(x=>view!==0||!role||x.j===role-1)
+function evidence(t,j){
+ const before=!t.proof[j]
+ return '<div class="tile"><span class="eyebrow">Evidência ilustrativa</span>'+
+ (before?'<b>Ata da reunião</b><p>Equipe orientada sobre a nova identificação.</p>':'<svg viewBox="0 0 300 88" role="img" aria-label="Duas posições separadas e etiquetadas" style="display:block;max-width:340px;width:100%;margin:auto">'+['A','B'].map((v,k)=>'<g transform="translate('+(6+148*k)+' 3)"><rect width="138" height="82" rx="6" fill="#e5eaf0"/><rect x="6" y="5" width="126" height="22" rx="3" fill="#25354a"/><text x="69" y="20" font-size="12" text-anchor="middle" fill="white">'+(t.area==='Estoque'?'Posição ':'Rota ')+v+'</text><path fill="#d9ac73" stroke="#95693f" d="M16 35h48v36H16z M74 35h48v36H74z"/><path stroke="#fceac4" stroke-width="8" d="M40 35v36 M98 35v36"/></g>').join('')+'</svg>')+'</div>'
 }
-document.addEventListener('click',event=>{
-  const target=event.target.closest('button[data-key]')
-  if(!target)return
-  const key=target.dataset.key
-  if(target.hasAttribute('aria-pressed')){
-    filter=key
-    document.querySelectorAll('button[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',String(b===target)))
-    render()
-  } else change(key)
-})
+function item({s,t,i,j}){
+ const id=i+'-'+j
+ const edit=role&&(s===0||s===3),check=!role&&s===1
+ return card('','<div class="spread">'+pill(t.week+' · '+t.area)+'<small>Prazo '+t.due+'</small></div><h2 style="margin-top:14px">'+t.title+'</h2>'+flex('<b>'+people[j]+'</b>'+pill(states[s],['warn','','good','bad'][s]))+
+ '<details class="tile"><summary>Ver não conformidade</summary>'+t.issue+'<p class="sub">'+t.target+'</p></details>'+
+ (t.notes[j]?'<p class="wrap">'+esc(t.notes[j])+'</p>'+evidence(t,j):'')+
+ (t.feedback[j]?note('<b>Orientação da Qualidade</b><br>'+esc(t.feedback[j])):'')+
+ (check?'<label for="feedback'+id+'">Comentário da validação</label><textarea rows="2" maxlength="200" id="feedback'+id+'" placeholder="Oriente o ajuste, se necessário"></textarea>'+flex(btn('review-'+id,'Aprovar','main')+btn('return-'+id,'Pedir ajuste'),'filters'):'')+
+ (edit?'<p>'+t.target+'</p><label for="note'+id+'">Execução e acompanhamento</label><textarea id="note'+id+'" rows="2" maxlength="200">Sinalizamos as posições e conferimos o destino de cada volume.</textarea><div class="tile">Ata e ilustração do posto disponíveis para este teste.</div>'+btn('send-'+id,'Enviar evidências','main'):'')+
+ (role&&s===1?note('Enviado. Aguarde a validação da Qualidade.'):''))
+}
+const audits=[
+ ['Gemba','S09',8.1,3,2,1],['Gemba','S10',8.6,2,1,2],['Gemba','S11',9.1,1,2,0],['Auditoria','S12',8.9,2,1,1],
+ ['Gemba','S13',9.2,0,1,1],['Auditoria','S14',9.4,1,0,0]
+]
+function screenView(){
+ const all=entries(),n=s=>all.filter(x=>x.s===s).length
+ if(view===0){
+ const filtered=all.filter(x=>filter===4||filter===x.s)
+ return heading('Ações da auditoria','Alterne o perfil para acompanhar a entrega até a aprovação.',btn('status-4','Ver todas'))+
+ chips('role',['Qualidade',...people],role)+
+ stat(states.map((s,i)=>[s,n(i),'','status-'+i,filter===i]))+
+ (filtered.length?grid(filtered.map(item).join(''),'columns'):card('','<p class="empty">Nenhum retorno nesta situação.</p>'))+
+ note('<b>Experimente</b> · Confira a evidência da liderança C. Se faltar a correção no posto, peça um ajuste. Troque para a liderança C e envie a complementação.')
+ }
+ if(view===1)return heading('Acompanhamento das ações','Situação individual e fechamento por processo.')+
+ stat([['Conclusão',rate(n(2),all.length)],['Retornos aprovados',n(2)+' de '+all.length],['Envios pendentes',n(0)+n(3)],['Em validação',n(1)]])+
+ chips('progress',['Todos','Envio pendente','Em validação','Aprovados'],progress)+grid(actions.map(t=>card(t.area+' · '+t.week,'<h3>'+t.title+'</h3>'+bar(t.s.filter(v=>v===2).length,3)+'<p class="sub">'+(t.s.every(s=>s===2)?'Concluída':'Em aberto')+' · '+t.s.filter(v=>v===2).length+' de 3 aprovados</p>'+(t.s.map((s,j)=>!progress||[[],[0,3],[1],[2]][progress].includes(s)?row(people[j],'',pill(states[s],['warn','','good','bad'][s])):'').join('')||'<p class="tile">Nenhum responsável neste filtro.</p>'))).join(''))+
+ note('A conclusão coletiva exige três aprovações. A aprovação de uma pessoa preserva as demais pendências.')
+ if(view===2){
+ const a=audits.filter((r,i)=>(!kind||r[0]===['','Gemba','Auditoria'][kind])&&(!period||i>=3))
+ const counts=[3,4,5].map(k=>a.reduce((s,r)=>s+r[k],0)),total=counts.reduce((s,n)=>s+n,0)
+ return heading('Gemba e Auditoria','Avaliações de campo e auditorias por semana.')+chips('kind',['Juntos','Gemba','Auditoria'],kind)+chips('period',['S09 a S14','S12 a S14'],period)+
+ stat([['Avaliações',a.length],['Desvios',total],['Nota média',fmt(a.reduce((s,r)=>s+r[2],0)/a.length)],['Meta ilustrativa','9,0']])+
+ grid(card('Evolução das notas',a.length>1?lineChart(a.map(r=>r[1]),a.map(r=>r[2])):row(a[0][1],a[0][0],pill(fmt(a[0][2]))))+card('Desvios por processo',['Estoque','Expedição','Recebimento'].map((l,k)=>row(l,bar(counts[k],total),'<b>'+counts[k]+'</b>')).join('')))+
+ grid(card('Indicadores relacionados',['Retrabalho','Tempo de preparação','Tempo de espera'].map((x,k)=>'<details class="line"><summary>'+x+' · '+counts[k]+' registros</summary>'+['Conferir erros de endereçamento no estoque.','Verificar nova separação de volumes na expedição.','Comparar a fila de recebimento com o horário das chegadas.'][k]+'</details>').join('')),'stack')
+ }
+ return heading('Como somos auditados','Consulte o padrão e a evidência esperada.')+grid(actions.map(t=>card(t.area,'<h3>'+t.title+'</h3><p class="sub">'+t.target+'</p>'+note('<b>Como auditar</b><br>Observe uma posição em uso e confira a correspondência entre o material e a identificação.'))).join(''))
+}
+function update(k,i,j){
+ if(k==='progress')progress=i
+ if(k==='role'){role=i;filter=i?4:1}
+ if(k==='status')filter=i
+ if(k==='kind')kind=i
+ if(k==='period')period=i
+ if(['review','return','send'].includes(k)){
+  const t=actions[i],sending=k==='send'
+  if(sending?(role!==j+1||![0,3].includes(t.s[j])):(role||t.s[j]!==1))return
+  const value=$((sending?'#note':'#feedback')+i+'-'+j).value.trim()
+  if(sending){t.notes[j]=value||'Correção registrada.';t.proof[j]=1;t.s[j]=1;filter=1;message='Evidências enviadas. Volte para Qualidade para conferir.'}
+  else{t.s[j]=k==='return'?3:2;t.feedback[j]=value||(k==='return'?'Inclua a evidência da correção no posto.':'');message=people[j]+(k==='review'?' · Retorno aprovado.':' · Ajuste solicitado.')}
+ }
+}
 render()
 </script></body></html>
