@@ -22,6 +22,9 @@ body,h1,h2,h3,p,figure{margin:0}a{color:var(--ink);text-underline-offset:3px}but
 @media(max-width:810px){.top select{max-width:min(49vw,240px);font-size:16px}.panel .between .tools{flex:1 1 auto}.grid .panel .between .tools button.primary{flex:1}.indic{min-height:108px}.stack{margin:8px 0}.top .chip{padding:5px}.line button{min-height:40px}.panel>.between .row{gap:5px}.panel>.between .row .plain{padding:5px}.top .tools{margin:0}.dialog>header{padding:12px 15px}.dialog #msg:not(:empty){top:60px}}
 @media(max-width:360px){.top select{max-width:44vw}.top{padding:6px}.ring{width:68px;height:68px}.ring b{font-size:13px}.metric strong{font-size:21px}}
 @media print{html{background:white}dialog::backdrop{display:none!important;background:transparent}#print .illustration{max-height:190px}#print .media .illustration{max-height:96px}#print .line{padding:8px 0}}
+
+@media(min-width:350px) and (max-width:810px){.qfilters{grid-template-columns:repeat(2,minmax(0,1fr))}.qfilters label{gap:3px}.qfilters select{min-height:44px;overflow:hidden;text-overflow:ellipsis;padding-inline:6px}.title .tools{gap:6px}.title .tools button{padding:8px;font-size:13px}}
+@media(min-width:811px){aside{scrollbar-width:thin;scrollbar-color:#d5deea transparent}.nav{gap:3px}.nav button{min-height:40px}.groupLabel{margin:9px 0 3px}}
 </style>
 </head>
 <body>
@@ -94,10 +97,10 @@ const refDate='2027-03-23',short=d=>d.split('-').slice(1).reverse().join('/')
 const topics=[
  ['Triagem no recebimento','As cargas estão separadas por destino?','Compare a identificação do lote com a posição de destino antes da transferência.',0,['Retrabalho','Tempo de espera'],20],
  ['Volumes fora de perfil','O tamanho do volume é adequado ao fluxo?','Observe a entrada da linha e confira se as exceções seguem para a área sinalizada.',1,['Packing Productivity','Retrabalho'],15],
- ['Acomodação inadequada','Os volumes estão estáveis e sem espaços excessivos?','Observe a base do recipiente, a distribuição de peso e os espaços livres.',1,['Ocupação','Packing Productivity'],10],
+ ['Acomodação inadequada','Os volumes estão estáveis e sem espaços excessivos?','Observe a base do recipiente, a distribuição de peso e os espaços livres.',1,['Ocupação','Packing Productivity','SPR'],10],
  ['Inversão de sequência','O lote mais antigo foi expedido primeiro?','Compare os horários de entrada e de saída de lotes elegíveis para a mesma rota.',2,['FIFO','Tempo de espera'],12],
  ['Etiquetas divergentes','A identificação corresponde ao destino de retorno?','Confira o destino do material e compare com a etiqueta que permanece visível.',3,['Retrabalho','Desvio de rota'],8],
- ['Destinos misturados','Cada posição contém uma única rota?','Compare a identificação da posição com a rota de cada volume observado.',2,['Desvio de rota','Retrabalho'],15],
+ ['Destinos misturados','Cada posição contém uma única rota?','Compare a identificação da posição com a rota de cada volume observado.',2,['Desvio de rota','Retrabalho','SPR'],15],
  ['Lotes sem identificação','Os lotes recebidos possuem identificação legível?','Verifique a etiqueta em cada lote amostrado antes da liberação.',0,['Tempo de espera','Retrabalho'],10],
  ['Devolução sem registro','O retorno físico foi registrado?','Compare os volumes recebidos com os comprovantes de registro.',3,['Rastreabilidade'],10]
 ].map(([name,q,how,a,kpi,sample],id)=>({id,name,q,how,a,kpi,sample}))
@@ -143,7 +146,7 @@ const plans=[
 const returns=[], marked={},drafts={},feedback={},historyNotes=['Identificamos as posições e conferimos o fluxo com a equipe.','Revimos o procedimento na abertura do turno.','Separamos os lotes e conferimos a aplicação do padrão.']
 function addReturn(p,l,s=0){
  const r={id:returns.length,p,l,s,log:[],active:true}
- if(s)r.log.push({text:p.id===0&&l===4?'Conversei com o time na abertura do turno.':historyNotes[(p.id+l)%3],date:'2027-03-'+String(Math.max(10,+p.due.slice(-2)-1)).padStart(2,'0'),proof:!(p.id===0&&l===4),s,reply:s===3?'Inclua a evidência da sequência corrigida.':''})
+ if(s)r.log.push({text:p.id===0&&l===4?'Conversei com o time na abertura do turno.':['Sinalizamos a entrada e separamos os volumes pequenos antes da linha.','Revisamos as posições e verificamos o destino de cada lote.','Numeramos os lotes e conferimos a sequência de saída.','Removemos as etiquetas antigas e conferimos os destinos.','Conferimos a estabilidade da base e reorganizamos a primeira camada.','Substituímos as etiquetas ilegíveis e conferimos os lotes recebidos.','Demarcamos as posições e revisamos as rotas com a equipe.'][p.id]||historyNotes[0],date:'2027-03-'+String(Math.min(+refDate.slice(-2),Math.max(10,+p.due.slice(-2)-1))).padStart(2,'0'),proof:!(p.id===0&&l===4),s,reply:s===3?'Inclua a evidência da sequência corrigida.':''})
  returns.push(r);return r
 }
 const seeds=[[1,1,2],[0,2],[2,0,3],[2,1,0],[0,2,1],[2,2],[2,2,2]]
@@ -186,7 +189,7 @@ function sendForm(r){
  if(manager()||!canSee(r)||!pending(r))return
  const draft=drafts[r.id]||{}
  modal('Registrar acompanhamento',info(r)+`<h2>${esc(r.p.title)}</h2>`+note(esc(r.p.goal))+details('Orientação à liderança','Apresente o padrão ao time e confira a correção no posto. Registre o que foi feito e como verificou a mudança.',true)+
- memo('account','Execução e acompanhamento',draft.text||'Orientei o time na abertura do turno, sinalizei as posições e conferi os primeiros lotes.','data-draft="'+r.id+'"')+
+ memo('account','Execução e acompanhamento',draft.text??'Orientei o time na abertura do turno, sinalizei as posições e conferi os primeiros lotes.','data-draft="'+r.id+'"')+
  `<h3 style="margin-top:15px">Ata da reunião</h3><small>Baixe o modelo abaixo. Use somente os exemplos da simulação.</small>`+
  `<label class="check"><input type="checkbox" id="minutes" data-draft="${r.id}" ${draft.minutes?'checked':''}>Anexar ata fictícia</label>`+btn('minutes:'+r.id,icon(12)+' Baixar modelo de ata','small')+
  `<h3 style="margin-top:15px">Evidência fotográfica</h3><label class="check"><input type="checkbox" id="photo" data-draft="${r.id}" ${draft.photo?'checked':''}>Anexar exemplo da correção</label>`+art(r.p.q)+
@@ -248,8 +251,8 @@ const qscore=rs=>mean(evals(rs).map(([,a])=>mean(a.map(r=>r.score))))
 const indNames=uniq(topics.flatMap(q=>q.kpi))
 function qFilters(){
  const opts=weeks.filter(w=>!qualityType||type(w)===['','Gemba','Auditoria'][qualityType]).map(w=>[w,comm(w)])
- const field=(k,t,o)=>select(keyQ(k),t,o,f[keyQ(k)])
- return tabs('qtype',['Juntos','Gemba','Auditoria'],qualityType)+fields(field('from','Semana inicial',[['','Desde o início'],...opts])+field('until','Semana final',[['','Até a última'],...opts])+field('turn','Turno',shifts)+field('area','Processo',areas))
+ const field=(k,t,o)=>select(keyQ(k),t,k==='from'||k==='until'?o.map(([w,name])=>[w,w?weekName(w)+' · '+type(w)+' · Com. '+(400+w):name]):o,f[keyQ(k)])
+ return tabs('qtype',['Juntos','Gemba','Auditoria'],qualityType)+div('fields qfilters',field('from','Semana inicial',[['','Desde o início'],...opts])+field('until','Semana final',[['','Até a última'],...opts])+field('turn','Turno',shifts)+field('area','Processo',areas))
 }
 const palette=['#e04b27','#1264a2','#13856b']
 function evolution(rs){
@@ -272,7 +275,7 @@ function qualityPage(){
   between(`<p>${ncs.length} perguntas com desvio · ${evals(rs).length} avaliações</p>`,btn('resetInd','Limpar seleção','plain'))+
   grid(flat(cards,({k,i,a})=>btn('pick:'+i,`<span>${k}<strong>${a.length} registros</strong><small>Frequência · ${pct(evals(a).length,evals(rs).length)} das avaliações</small><small>Participação nas NCs</small></span>${ring(a.length,ncs.length)}`,'indic '+(picked.includes(k)?'selected':''),`aria-pressed="${picked.includes(k)}"`)))+
   `<p>Uma ocorrência pode estar relacionada a vários indicadores. A seleção conta cada registro uma única vez.</p>`+
-  div('pills',flat(picked,k=>chip(k,'orange')))+
+  div('pills',flat(picked,k=>btn('pick:'+indNames.indexOf(k),k+' ×','selected small')))+
   panel('NCs relacionadas · '+found.length,(found.length?flat(found,ncRow):empty('Nenhum registro para a pesquisa.'))+tools(btn('report',icon(12)+' Baixar relatório do recorte','primary')))
  }
  const byProcess=group(rs,r=>r.a)
