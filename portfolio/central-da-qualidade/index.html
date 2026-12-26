@@ -1,126 +1,637 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central da Qualidade · Nathan Vieira</title><style>
-:root{--ink:#252936;--c:#c4361a;--soft:#fff0e9;--bg:#f6f7f9;--mut:#526178;--line:#dfe5eb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
-a{color:inherit;text-underline-offset:4px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d8dfe6;background:#fff;border-radius:11px;padding:10px 14px;min-height:43px;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:650}button:hover,select:hover{border-color:var(--c)}button:disabled{opacity:.55;cursor:default}button.on,.main{background:var(--c);color:white;border-color:var(--c)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #3a80c9;outline-offset:3px}
-header,.flex,.spread,footer,.line,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,.line,footer,header{justify-content:space-between}header{padding:15px 0}header b{font-size:20px;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}header i{display:grid;place-items:center;background:var(--c);border-radius:13px;color:white;width:40px;height:40px}header svg,nav svg{width:21px;height:21px;vertical-align:middle}header a,footer{font-size:14px;font-weight:650}.bound{max-width:1190px;margin:auto;padding:0 28px}
-nav{gap:4px;padding:5px;border:1px solid var(--line);background:white;border-radius:16px}nav button{background:none;border:0;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;font-size:14px;flex:auto}nav button.on{background:var(--soft);color:var(--c)}main{min-height:480px;margin-top:25px}h1,h2,h3,p{margin:0}h1,h2,h3,strong{letter-spacing:-.035em;line-height:1.18}h1{font-size:clamp(26px,4vw,36px)}h2{font-size:20px;margin-bottom:12px}h3{font-size:17px}p,small,footer{color:var(--mut)}small{font-size:13px}.pill,.eyebrow{color:var(--c);font-size:13px;font-weight:720}.pill{display:inline-flex;border-radius:8px;padding:5px 10px;background:var(--soft)}.eyebrow{display:block;letter-spacing:.09em;text-transform:uppercase;margin:0 0 7px}
-.stats,.pair,.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px;align-items:start}.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0;align-items:stretch}.card,.stats>*{background:white;border:1px solid var(--line);box-shadow:0 4px 12px #18274104;border-radius:18px;padding:21px;min-width:0}.stats>*{text-align:left;display:flex;flex-direction:column;gap:6px;padding:17px;font-size:14px;font-weight:540;overflow-wrap:anywhere}.stats strong{font-size:clamp(23px,3vw,31px)}.stats .on,.spot{color:white;background:var(--c);border-color:var(--c)}.spot small,.spot p,.on small{color:inherit}.line{padding:15px 0;border-top:1px solid var(--line)}.line:last-child{padding-bottom:0}.line>div:first-child{flex:1;min-width:125px}.line p{font-size:14px;margin-top:4px}.stack{display:grid;gap:14px;margin-top:16px}.box{margin-top:16px;background:var(--soft);border-radius:14px;color:var(--ink);padding:15px 18px;line-height:1.55}.box b{color:var(--c)}.bar{background:#e9edf2;height:9px;border-radius:9px;overflow:hidden;margin-top:9px}.bar div{height:100%;border-radius:inherit;background:var(--c)}.good{color:#09674d;background:#e1f6ed}.warn{color:#9c421e;background:#ffefe1}.bad{color:#b2313e;background:#ffeded}
-.chart{width:100%;display:block;height:auto;font:600 14px system-ui;color:var(--mut)}.cols{display:flex;gap:12px;align-items:center}.cols>div{flex:auto}.ring{width:110px;height:110px;flex:none;position:relative;border-radius:50%;display:grid;place-items:center}.ring b{display:grid;place-items:center;background:white;border-radius:50%;width:80%;height:80%;font-size:23px;letter-spacing:-.06em}.tile{border-radius:12px;padding:12px 14px;background:var(--bg);margin:14px 0}
-textarea{resize:vertical;width:100%;display:block;margin-top:6px}label{display:flex;align-items:center;gap:10px}input[type=checkbox]{min-height:0;accent-color:var(--c);height:22px;width:22px}input[type=number]{width:140px}summary{font-weight:680}details[open]>summary{margin-bottom:12px}footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 30px}.sub{font-size:14px;margin-top:7px}.empty{padding:26px;text-align:center}.notice{font-size:13px;font-weight:600}#notice:not(:empty){padding:12px;background:var(--soft);border-radius:12px;margin-top:14px;color:var(--c)}.filters{margin:16px 0}.filters button{font-size:14px}.mini{font-size:13px;min-height:36px;padding:7px 12px}.label{font-size:13px;display:block;color:var(--mut)}.pair .card{height:100%}.wrap{overflow-wrap:anywhere}
-@media(max-width:780px){.bound{padding:0 14px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}nav button{font-size:13px;padding:7px;gap:5px}nav svg{width:17px;flex:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stats>*{padding:13px;font-size:13px}.card{padding:16px}.columns,.pair{grid-template-columns:1fr;gap:12px}header{gap:12px}header b{font-size:18px}main{margin-top:20px}.ring{width:90px;height:90px}.ring b{font-size:19px}footer{font-size:13px}.flex{gap:7px}.line{gap:8px}input,select,textarea{font-size:16px}.chart{font-size:16px}.filters button{padding:8px 11px}.cols{flex-wrap:wrap}}
-@media(max-width:365px){.stats strong{font-size:20px}nav button{font-size:12px}.bound{padding:0 10px}}
-</style></head>
-<body><div class="bound"><header><b><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2a10 10 0 1 0 .01 0 M7 12l3 3 7-7"/></svg></i>Central da Qualidade</b><div class="flex"><a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/">← Portfólio</a><span class="pill">Dados fictícios</span><button type="button" data-action="reset" class="mini">Reiniciar</button></div></header>
-<nav aria-label="Seções"><button type="button" data-action="tab-0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16v18H4z M8 9l3 3 5-5 M8 16h8"/></svg>Ações da auditoria</button><button type="button" data-action="tab-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 19V5 M4 19h17 M9 15v-4 M14 15V6 M19 15V9"/></svg>Acompanhamento das ações</button><button type="button" data-action="tab-2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17l6-7 4 3 7-8 M15 5h5v5"/></svg>Gemba e Auditoria</button><button type="button" data-action="tab-3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Como somos auditados</button></nav><div id="notice" role="status"></div>
-<main id="screen"></main>
-<footer><span>Simulação independente · As alterações são temporárias.</span><a href="https://github.com/nnathanvieira/central-da-qualidade">Decisões do projeto ↗</a></footer></div><script>
-"use strict"
-const $=s=>document.querySelector(s)
-const fmt=n=>Number(n.toFixed(1)).toLocaleString('pt-BR')
-const rate=(a,b)=>b?fmt(100*a/b)+'%':'—'
-const money=n=>'R$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:2})
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
-const btn=(k,t,css='')=>'<button type="button" data-action="'+k+'" class="'+css+'">'+t+'</button>'
-const pill=(s,c='')=>'<span class="pill '+c+'">'+s+'</span>'
-const flex=(s,c='')=>'<div class="flex '+c+'">'+s+'</div>'
-const card=(title,s,c='')=>'<section class="card '+c+'">'+(title?'<h2>'+title+'</h2>':'')+s+'</section>'
-const grid=(s,c='pair')=>'<div class="'+c+'">'+s+'</div>'
-const note=s=>'<div class="box">'+s+'</div>'
-const row=(h,d,r)=>'<div class="line"><div><b>'+h+'</b>'+(d?'<p>'+d+'</p>':'')+'</div>'+r+'</div>'
-const bar=(n,m)=>'<div class="bar"><div style="width:'+Math.max(0,Math.min(100,100*n/(m||1)))+'%"></div></div>'
-const ring=(a,b)=>'<div class="ring" style="background:conic-gradient(var(--c) '+(b?100*a/b:0)+'%,#e8edf1 0)"><b>'+rate(a,b)+'</b></div>'
-const heading=(title,sub,extra='')=>'<div class="spread"><div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+extra+'</div>'
-const stat=items=>grid(items.map(([label,value,desc,action,on],i)=>{
- const content=label+'<strong>'+value+'</strong>'+(desc?'<small>'+desc+'</small>':'')
- return action?btn(action,content,on?'on':''):'<div class="'+(i?'':'spot')+'">'+content+'</div>'
-}).join(''),'stats')
-const chips=(key,labels,active)=>flex(labels.map((t,i)=>btn(key+'-'+i,t,active===i?'on':'')).join(''),'filters')
-const lineChart=(labels,values,unit='')=>{
- const hi=Math.max(...values),lo=Math.min(...values),x=i=>46+i*392/(values.length-1),y=v=>140-88*(v-lo)/Math.max(1,hi-lo)
- const line=values.map((v,i)=>x(i)+','+y(v)).join(' ')
- return '<svg class="chart" role="img" aria-label="'+labels.map((l,i)=>l+' '+fmt(values[i])+unit).join(', ')+'" viewBox="0 0 484 192"><path d="M30 50H454 M30 100H454 M30 150H454" stroke="var(--line)"/><polygon points="46,150 '+line+' 438,150" fill="var(--soft)"/><polyline fill="none" stroke="var(--c)" stroke-linejoin="round" stroke-width="4" points="'+line+'"/>'+values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="6" fill="var(--c)" stroke="white" stroke-width="2"/><text text-anchor="middle" x="'+x(i)+'" y="'+(y(v)-16)+'" fill="var(--ink)">'+fmt(v)+unit+'</text><text x="'+x(i)+'" text-anchor="middle" y="178" fill="currentColor">'+labels[i]+'</text>').join('')+'</svg>'
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Central da Qualidade · Simulação | Nathan Vieira</title>
+<meta name="description" content="Explore uma central de gestão da qualidade, da identificação de desvios à validação individual das ações. Demonstração interativa com dados fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='white'/%3E%3Cg fill='none' stroke='%23e74926' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='20'/%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cpath d='M17 24l5 5 9-10'/%3E%3C/g%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{--ink:#162e50;--muted:#54657c;--line:#dfe6ef;--orange:#e74926;--hot:#bd3518;--warm:#fff1eb;--green:#137451;--bg:#f5f7fb;--blue:#2263ab;font:15px/1.46 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,figure{margin:0}a{color:var(--ink);text-underline-offset:3px}button,input,textarea,select{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid #d3deea;background:white;border-radius:10px;min-height:42px;padding:9px 12px}textarea{width:100%;resize:vertical}button,summary,select{cursor:pointer}button{font-size:14px;font-weight:650;display:inline-flex;justify-content:center;align-items:center;gap:7px;line-height:1.28;transition:background .15s,border-color .15s}button:hover{border-color:var(--orange);color:var(--hot)}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #649eee;outline-offset:2px}button.primary{background:var(--orange);color:#fff;border-color:var(--orange);text-shadow:0 1px 2px #99230d50}button.primary:hover{background:var(--hot)}button.selected{background:var(--warm);color:var(--hot);border-color:#ffb79f}button.solid{background:var(--ink);color:white;border-color:var(--ink)}.plain{border:0;background:transparent;color:var(--hot);padding:6px}.small{min-height:36px;padding:7px 10px;font-size:13px}.icon{width:20px;height:20px;flex:none;vertical-align:middle}.logo{width:44px;height:44px;flex:none}
+.layout{display:grid;grid-template-columns:clamp(224px,19vw,266px) minmax(0,1fr);min-height:100vh}aside{background:white;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;padding:18px 12px;display:flex;flex-direction:column;gap:16px}.brand,.row,.between,.user,.tools,.title,.top,footer,.pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.brand{flex-wrap:nowrap;line-height:1.2;padding:0 4px 17px;border-bottom:1px solid var(--line);letter-spacing:-.25px}.brand small{font-size:11.5px;margin-top:4px;display:block;letter-spacing:0}.brand b{font-size:15px}
+.nav{display:grid;gap:4px}.nav button{justify-content:flex-start;text-align:left;min-height:45px;border:0;padding:10px 11px;background:transparent;color:#425573;font-size:13.5px;gap:11px;border-radius:12px}.nav button.active,.nav button:hover,#bottom .active{color:var(--hot);background:var(--warm)}.nav button.active{box-shadow:inset 3px 0 var(--orange)}.groupLabel,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.22px;font-weight:700;color:var(--muted);margin:12px 0 6px}.groupLabel{padding-left:10px}.end{margin-top:auto;border-top:1px solid var(--line);padding:16px 10px 0;font-size:13px;line-height:2}.top,.title,footer,.between{justify-content:space-between}.top{background:white;padding:11px clamp(16px,3vw,44px);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);min-height:66px}.top .logo,#bottom{display:none}.top select{font-weight:650;font-size:14px;padding:8px;max-width:230px;color:var(--ink)}.user,.tools,.pills{gap:7px}.wrap{min-width:0}main,footer{max-width:1420px;margin:auto;padding:26px clamp(18px,3vw,44px) 16px}footer{padding-top:12px;padding-bottom:30px;color:var(--muted);font-size:13px}.title{margin-bottom:18px}.title p{margin-top:5px}h1,h2,h3{line-height:1.22;letter-spacing:-.035em}h1{font-size:clamp(25px,2.5vw,33px)}h2{font-size:20px;margin-bottom:12px}h3{font-size:17px}p,small,.muted{color:var(--muted)}small{font-size:13px}.eyebrow{color:var(--hot);margin:0 0 6px}.chip{background:#edf2fa;color:#425777;font-size:12px;padding:5px 9px;font-weight:700;border-radius:8px;display:inline-flex;gap:5px;align-items:center;line-height:1.3}.green{color:#106748;background:#def5ea}.red{color:#b62d36;background:#ffebed}.orange{color:#af401d;background:var(--warm)}.blue{background:#e6f0ff;color:#1d579c}.amber{background:#fff2cd;color:#875314}
+.panel,.metric,.compact{padding:20px;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 14px #162d5007;background:white;min-width:0;overflow-wrap:anywhere}.panel+.panel,details+.panel{margin-top:14px}.grid,.metrics,.fields,.stack{display:grid;gap:14px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}.grid{align-items:start}.grid>.panel+.panel,.stack>.panel+.panel{margin-top:0}.wide{grid-column:1/-1}.stack{grid-template-columns:minmax(0,1fr);gap:12px}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:12px}.metric{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;font-weight:400;padding:17px;line-height:1.35;font-size:13px;color:var(--muted)}.metric strong{color:var(--ink);font-size:29px;letter-spacing:-1px;line-height:1.05}.metric.current{border-color:#ff9576;background:#fff8f4;box-shadow:inset 0 3px var(--orange)}.metric.current strong{color:var(--hot)}.metric small{font-size:12px}.compact{display:flex;gap:12px 24px;flex-wrap:wrap;padding:13px 16px;margin:14px 0;font-size:13px}.compact b{margin-right:5px;font-size:16px}.pills{margin:12px 0}.pills button{font-size:13px;min-height:38px}.fields{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));align-items:end;gap:12px}label{display:grid;font-size:13px;font-weight:650;gap:5px;color:#354966}label input,label select,label textarea{font-size:15px;width:100%;font-weight:400}.check{display:flex;align-items:center;gap:9px;min-height:40px}.check input{width:19px;height:19px;accent-color:var(--orange);min-height:0;flex:none}details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:12px 0;background:white}summary{font-size:14px;font-weight:bold}details[open]>summary{margin-bottom:12px}summary::marker{color:var(--orange)}.note,.tint,.alert{border-radius:12px;background:#f2f6fb;padding:13px 15px;margin:13px 0;font-size:14px}.alert{background:var(--warm);border-left:3px solid var(--orange)}.tint{background:#eaf8f1;color:#135c46}.topline{border-top:3px solid var(--orange)}.line{padding:14px 0;border-top:1px solid #e6ebf2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.line:last-child{padding-bottom:0}.line>div:first-child{min-width:min(150px,100%);flex:1}.line p{font-size:13px;margin-top:4px}.line button.plain{padding:0;text-align:left;min-height:32px}.bar{height:8px;border-radius:10px;background:#eaf0f6;overflow:hidden;margin-top:8px}.bar i{display:block;border-radius:10px;height:100%;background:var(--orange)}.graph{width:100%;height:auto;max-height:280px;display:block;margin:13px 0}.media{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.media button{flex:1;min-width:112px;padding:7px;flex-direction:column;font-size:12px}.media svg{width:100%;max-height:104px;border-radius:7px}.illustration{width:100%;height:auto;display:block}.avatar{display:grid;place-items:center;background:var(--warm);color:var(--hot);border-radius:50%;width:39px;height:39px;font-weight:700}.podium{display:flex;justify-content:center;align-items:flex-end;gap:10px;text-align:center;margin-top:20px}.podium button{flex:1;max-width:220px;flex-direction:column;background:#ebf1fa;border:0;font-size:14px}.podium button.gold{background:#ffedc0;color:#713c02}.podium strong{font-size:28px}.podium .place{font-size:11px;text-transform:uppercase;letter-spacing:1px}.num{font-size:25px}.ring{width:82px;height:82px;flex:none;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--orange) var(--pct),#e9eef6 0)}.ring b{width:82%;height:82%;background:white;display:grid;place-items:center;border-radius:50%;font-size:15px}.indic{justify-content:space-between;text-align:left;align-items:center;min-height:126px}.indic span{min-width:0;overflow-wrap:anywhere}.indic small,.indic strong{display:block;margin-top:7px}.indic.selected{background:var(--warm)}.indic strong{font-size:20px}.empty{border:1px dashed #c9d6e6;padding:28px 14px;border-radius:14px;text-align:center;color:var(--muted);background:white}.dialog{padding:0;border:0;border-radius:20px;width:min(640px,94vw);background:white;color:var(--ink);max-height:89vh;max-height:89dvh;box-shadow:0 20px 70px #15274733}.dialog::backdrop{background:#10244080}.dialog>header{padding:15px 20px;position:sticky;top:0;z-index:3;background:var(--ink);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog h2{margin:0;font-size:18px}.dialog header button{border:0;color:white;background:#ffffff22;font-size:20px;padding:4px 12px;min-height:36px}.inside{padding:19px;overflow-wrap:anywhere}.inside .nav{margin-bottom:8px}#toast:not(:empty){background:#183555;color:#fff;border-radius:12px;box-shadow:0 5px 32px #0d274930;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;z-index:10;padding:13px 18px;font-size:14px}.dialog #msg:not(:empty){background:var(--warm);color:var(--hot);padding:12px 18px}.print{display:none}canvas{width:100%;height:auto}.score{color:var(--hot);font-size:19px;letter-spacing:-.4px}.line .tools{margin:0}p+div.tools{margin-top:12px} .panel h3{margin:8px 0}.line:first-child{border:0;padding-top:0}
+@media(max-width:1030px){.layout{grid-template-columns:200px minmax(0,1fr)}aside{padding:12px 8px}.nav button{font-size:13px;padding:10px 8px;gap:8px}.grid{gap:10px}.panel{padding:16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:13px}.metric strong{font-size:25px}.user{gap:5px}}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}.layout{display:block}aside{display:none}body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}.top{padding:8px 13px;min-height:54px;position:sticky;top:0;z-index:5;gap:5px}.top .logo{display:block;width:35px;height:35px}.crumb{display:none}.top select{max-width:min(52vw,240px);font-size:16px;min-height:40px}.top .chip{font-size:11px;padding:5px}.top .tools{gap:4px}#bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:white;padding:7px 5px calc(6px + env(safe-area-inset-bottom));z-index:6;border-top:1px solid var(--line);box-shadow:0 -4px 22px #182a4a09}#bottom button{flex-direction:column;gap:4px;font-size:12px;padding:6px 2px;border:0}main{padding:18px 14px 6px}.title{margin-bottom:12px}footer{padding:12px 14px}.metrics{gap:8px;margin:12px 0}.metric{gap:5px;border-radius:14px}.fields{gap:9px}.fields select,input,textarea,label select,label textarea,label input{font-size:16px;padding:9px 8px}.pills button{min-height:42px;font-size:13px}.inside{padding:15px}.dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:91dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}#toast:not(:empty){bottom:96px}.podium{gap:5px}.podium button{font-size:12px;overflow-wrap:anywhere;padding:10px 3px}.podium strong{font-size:22px}.line{gap:7px}.panel{border-radius:14px}.compact{gap:6px 16px}.brand b{font-size:15px}.stack{gap:10px}}
+@media(max-width:400px){.fields{grid-template-columns:minmax(0,1fr)}.top .logo{width:30px}.top select{max-width:49vw}.metric{font-size:12px}.tools button{padding:9px}.panel{padding:13px}.compact b{font-size:14px}.metric strong{font-size:23px}.title h1{font-size:23px}}
+@media print{body{background:white;color:#111;padding:0;font-size:11pt}.layout,dialog,#toast{display:none!important}.print{display:block}.print h1{font-size:19pt;margin-bottom:12px}.print section{break-inside:avoid;margin-top:15px}.print tr{break-inside:avoid;height:30px}.print table{border-collapse:collapse;width:100%}.print td,.print th{border:1px solid #888;padding:4px}.print .media svg{max-height:96px;max-width:31%}.print .media{flex-wrap:nowrap}.print .line{break-inside:avoid}.print .note{border:1px solid #ddd}}
+.dot{width:7px;height:7px;background:var(--orange);border-radius:50%;flex:none;margin-left:auto}.stack .stack{margin:0}.top{flex-wrap:nowrap}.top .tools{flex-wrap:nowrap}.top .tools button{padding:5px}.line>div:first-child{overflow-wrap:anywhere}main,section,details,label,.fields>*{min-width:0}.panel>label{margin:12px 0}.panel>label+.between{row-gap:6px}.media button{min-height:98px}.line p:empty{display:none}.illustration{max-height:340px}#msg:not(:empty){position:sticky;top:66px;z-index:4}.inside h2{margin-bottom:10px}.title .tools{padding:0}#top .chip{white-space:nowrap}.panel .line .tools{max-width:100%}.panel>.between:first-child{margin-bottom:10px}main>button:last-child{margin-bottom:14px}.fields label select{text-overflow:ellipsis}
+@media(max-width:810px){.top select{max-width:min(49vw,240px);font-size:16px}.panel .between .tools{flex:1 1 auto}.grid .panel .between .tools button.primary{flex:1}.indic{min-height:108px}.stack{margin:8px 0}.top .chip{padding:5px}.line button{min-height:40px}.panel>.between .row{gap:5px}.panel>.between .row .plain{padding:5px}.top .tools{margin:0}.dialog>header{padding:12px 15px}.dialog #msg:not(:empty){top:60px}}
+@media(max-width:360px){.top select{max-width:44vw}.top{padding:6px}.ring{width:68px;height:68px}.ring b{font-size:13px}.metric strong{font-size:21px}}
+@media print{html{background:white}dialog::backdrop{display:none!important;background:transparent}#print .illustration{max-height:190px}#print .media .illustration{max-height:96px}#print .line{padding:8px 0}}
+</style>
+</head>
+<body>
+<div class="layout">
+ <aside id="side" aria-label="Menu principal"></aside>
+ <div class="wrap"><div class="top" id="top"></div>
+ <main id="main"><noscript>Ative o JavaScript para explorar a Central da Qualidade.</noscript></main>
+ <footer><span>Simulação · Dados e regras ilustrativos · Referência de 23/03/2027<br>Use apenas exemplos fictícios. Recarregar restaura a demonstração.</span>
+ <div class="tools"><a href="https://github.com/nnathanvieira/central-da-qualidade">Sobre o projeto</a> · <a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/">Portfólio</a></div></footer></div>
+ <nav id="bottom" aria-label="Navegação rápida"></nav>
+</div>
+<dialog id="dialog" class="dialog" aria-labelledby="dh"><header><h2 id="dh"></h2><button type="button" aria-label="Fechar" data-do="cancel">×</button></header><div id="msg" role="status"></div><div class="inside" id="inside"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><div id="print" class="print"></div>
+<script>
+
+'use strict'
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const by=id=>document.getElementById(id), val=id=>by(id)?.value?.trim()||''
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d}):'—'
+const pct=(v,t)=>t?fmt(v*100/t,Number.isInteger(100*v/t)?0:1)+'%':'—'
+const sum=a=>a.reduce((s,n)=>s+n,0),mean=a=>a.length?sum(a)/a.length:NaN,uniq=a=>[...new Set(a)],flat=(a,f)=>a.map(f).join('')
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/packed productivity/g,'packing productivity')
+const paths=[
+'M5 4h14v17H5z M9 2h6v4H9z M8 13l3 3 5-6',
+'M4 20V10 M11 20V4 M18 20v-7 M2 21h20',
+'M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-6',
+'M12 3L2 20h20L12 3z M12 9v4 M12 16v1',
+'M7 3h10v5q0 6-5 6T7 8z M7 5H3q0 6 5 6 M17 5h4q0 6-5 6 M12 14v6 M7 21h10',
+'M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1z M12 6v14',
+'M4 18h16l-2-4v-4a6 6 0 0 0-12 0v4z M10 21h4 M12 2v2',
+'M8 3a4 4 0 1 0 .1 0 M2 21v-3q0-5 6-5t6 5v3 M15 4q6 4 0 7 M17 14q5 1 5 6',
+'M13 4H4v16h16v-9 M10 11l9-9 3 3-9 9-4 1z',
+'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+'M12 2a10 10 0 1 0 .1 0 M9 9q0-3 3-3t3 3q0 2-3 4v1 M12 17v.2',
+'M4 12h.1 M12 12h.1 M20 12h.1',
+'M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6',
+'M5 6h14 M3 12h18 M8 18h8',
+'M3 4h18v16H3z M3 16l6-6 3 3 3-2 6 6 M16 8h.1'
+]
+const icon=i=>`<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${i===11?4:1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>`
+const logo=`<svg class="logo" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#ee4d2d" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="20" stroke-dasharray="55 7.83" transform="rotate(11 24 24)"/><circle cx="24" cy="24" r="14" stroke-dasharray="37 6.98" transform="rotate(-76 24 24)"/><path d="M17.5 24l4.5 4.5 8.5-9"/></svg>`
+const btn=(k,t,c='',attr='')=>`<button type="button" data-do="${k}" class="${c}" ${attr}>${t}</button>`
+const div=(c,s)=>`<div class="${c}">${s}</div>`, tools=s=>div('tools',s),row=s=>div('row',s),between=(a,b)=>div('between',a+b)
+const chip=(s,c='')=>`<span class="chip ${c}">${s}</span>`,empty=t=>div('empty',t)
+const title=(h,p,extra='')=>div('title',`<div><h1>${h}</h1><p>${p}</p></div>${extra}`)
+const panel=(h,s,c='')=>`<section class="panel ${c}">${h?`<h2>${h}</h2>`:''}${s}</section>`
+const line=(h,d,end='')=>div('line',`<div><b>${h}</b>${d?`<p>${d}</p>`:''}</div>${end}`)
+const grid=s=>div('grid',s),stack=s=>div('stack',s),note=(s,c='note')=>div(c,s)
+const bar=(a,b,color='var(--orange)')=>`<div class="bar"><i style="width:${b?Math.max(0,Math.min(100,100*a/b)):0}%;background:${color}"></i></div>`
+const ring=(a,b)=>`<div class="ring" style="--pct:${b?100*a/b:0}%"><b>${pct(a,b)}</b></div>`
+const stats=a=>div('metrics',flat(a,([name,n,hint,k,sel])=>{let s=`<span>${name}</span><strong>${n}</strong>${hint?`<small>${hint}</small>`:''}`;return k?btn(k,s,'metric'+(sel?' current':''),`aria-pressed="${!!sel}"`):div('metric',s)}))
+const tabs=(k,names,current)=>div('pills',flat(names,(n,i)=>btn(k+':'+i,n,i===current?'selected':'',`aria-pressed="${i===current}"`)))
+const select=(id,label,opts,cur='',auto=true)=>`<label>${label}<select id="${id}" ${auto?'data-filter':''}>${flat(opts,o=>{const [k,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}" ${String(k)===String(cur)?'selected':''}>${esc(t)}</option>`})}</select></label>`
+const input=(id,label,v='',attr='')=>`<label>${label}<input id="${id}" value="${esc(v)}" maxlength="90" ${attr}></label>`
+const memo=(id,h,v='',attr='')=>`<label>${h}<textarea rows="3" id="${id}" maxlength="450" ${attr}>${esc(v)}</textarea></label>`
+const details=(t,s,open=false)=>`<details ${open?'open':''}><summary>${t}</summary>${s}</details>`
+const fields=s=>div('fields',s),group=(arr,fn)=>uniq(arr.map(fn)).map(k=>[k,arr.filter(x=>fn(x)===k)])
+const menu=['Ações da auditoria','Acompanhamento das ações','Gemba e Auditoria','NC operacional','Ranking da liderança','Como somos auditados','Avisos da Qualidade','Indicações 5S','Gerenciar planos','Permissões de acesso','Guia da Central']
+const area=['Recebimento','Separação e embalagem','Expedição','Devoluções'],turn=['T1','T2','T3']
+const leaders=Array.from({length:12},(_,i)=>({name:'Liderança '+String.fromCharCode(65+i),a:i%4,t:i%3,active:true}))
+leaders[4].a=1;leaders[4].t=1
+const names=['Qualidade','Supervisão T1','Gestão geral',...leaders.map(l=>l.name)]
+const user=()=>leaders[role-3],admin=()=>role===0,manager=()=>role<3
+let role=0,page=0,timer,guideStep=0
+const f={},areas=[['','Todos os processos'],...area.map((a,i)=>[i,a])],shifts=[['','Todos os turnos'],...turn.map((t,i)=>[i,t])]
+const matches=(v,k)=>f[k]==null||f[k]===''||String(v)===String(f[k])
+const agency=i=>leaders[i].name+' · '+turn[leaders[i].t]
+const refDate='2027-03-23',short=d=>d.split('-').slice(1).reverse().join('/')
+const topics=[
+ ['Triagem no recebimento','As cargas estão separadas por destino?','Compare a identificação do lote com a posição de destino antes da transferência.',0,['Retrabalho','Tempo de espera'],20],
+ ['Volumes fora de perfil','O tamanho do volume é adequado ao fluxo?','Observe a entrada da linha e confira se as exceções seguem para a área sinalizada.',1,['Packing Productivity','Retrabalho'],15],
+ ['Acomodação inadequada','Os volumes estão estáveis e sem espaços excessivos?','Observe a base do recipiente, a distribuição de peso e os espaços livres.',1,['Ocupação','Packing Productivity'],10],
+ ['Inversão de sequência','O lote mais antigo foi expedido primeiro?','Compare os horários de entrada e de saída de lotes elegíveis para a mesma rota.',2,['FIFO','Tempo de espera'],12],
+ ['Etiquetas divergentes','A identificação corresponde ao destino de retorno?','Confira o destino do material e compare com a etiqueta que permanece visível.',3,['Retrabalho','Desvio de rota'],8],
+ ['Destinos misturados','Cada posição contém uma única rota?','Compare a identificação da posição com a rota de cada volume observado.',2,['Desvio de rota','Retrabalho'],15],
+ ['Lotes sem identificação','Os lotes recebidos possuem identificação legível?','Verifique a etiqueta em cada lote amostrado antes da liberação.',0,['Tempo de espera','Retrabalho'],10],
+ ['Devolução sem registro','O retorno físico foi registrado?','Compare os volumes recebidos com os comprovantes de registro.',3,['Rastreabilidade'],10]
+].map(([name,q,how,a,kpi,sample],id)=>({id,name,q,how,a,kpi,sample}))
+const ids=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
+const weeks=ids(8,i=>i+5),weekName=w=>'S'+String(w).padStart(2,'0'),type=w=>w%4?'Gemba':'Auditoria'
+const comm=w=>'Com. '+(400+w)+' · '+weekName(w)+' · '+type(w)
+const checks=weeks.flatMap(w=>turn.flatMap((_,t)=>topics.map(q=>{
+ const fail=(w*13+t*5+q.id*7+w*q.id+t*q.id)%11<4||w===12&&[0,1,3,4].includes(q.id)&&t===q.a%3
+ return {id:w*100+t*10+q.id,w,t,q,a:q.a,n:fail?1+(w+t+q.id)%3:0,score:fail?7+((w+t+q.id)%17)/10:10}
+})))
+const findings=['Um lote aguardava na posição de outra rota.','Volumes pequenos seguiram junto aos grandes.','Havia espaço livre na base e volumes sem apoio lateral.','Um lote mais recente foi liberado antes de outro da mesma rota.','A etiqueta anterior continuava visível na devolução.','Duas rotas compartilhavam a mesma posição.','Um lote aguardava liberação sem identificação legível.','O comprovante de registro não estava disponível.']
+const art=(n=0,mode=0)=>{
+ const tone=['#b4c8dd','#efaa75','#8fbba6','#b4abe3'][(n+mode)%4]
+ const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${tone}" stroke="#465979" stroke-width="1.4"/><rect x="${x+w*.41}" y="${y}" width="${w*.18}" height="${h}" fill="white" opacity=".46"/>`
+ return `<svg viewBox="0 0 300 158" class="illustration" role="img" aria-label="Ilustração fictícia de ${mode?'verificação':'evidência'}"><rect width="300" height="158" rx="12" fill="#e9eff7"/><path d="M0 119h300v39H0z" fill="#ccd9e9"/><path d="M8 144h284" stroke="white" stroke-width="3" stroke-dasharray="23 10"/><g stroke="#374e68" stroke-width="5" fill="none"><path d="M27 130V34H273V130M150 34v96M24 80h252M24 123h252"/></g>${ids(2,i=>ids(2,j=>box(33+i*123+j*55,47,50,30)+box(33+i*123+j*55,87,50,33)).join('')).join('')}<g fill="#203d60"><rect x="28" y="13" width="112" height="22" rx="4"/><rect x="158" y="13" width="112" height="22" rx="4"/></g><g text-anchor="middle" font-size="12" font-weight="bold" fill="white"><text x="84" y="28">ZONA ${1+n}</text><text x="214" y="28">ZONA ${2+n}</text></g>${mode?`<circle cx="${mode===1?88:212}" cy="81" r="32" stroke="#df4b23" stroke-width="4" fill="none"/>`:''}</svg>`
 }
-let view=0,message=''
-function go(k){
- const [a,b,c]=k.split('-')
- message=''
- if(a==='reset'){location.reload();return}
- if(a==='tab'){view=+b;window.scrollTo(0,0)}
- else update(a,+b,+c)
+const d=by('dialog')
+function modal(h,s){
+ by('dh').textContent=h;by('inside').innerHTML=s;by('msg').textContent=''
+ if(!d.open)d.showModal()
+ d.scrollTop=0
+}
+function dismiss(){if(d.open)d.close()}
+function say(t){clearTimeout(timer);by('toast').textContent=t;timer=setTimeout(()=>by('toast').textContent='',4500)}
+function warn(t){if(d.open)by('msg').textContent=t;else say(t)}
+function printSheet(h,s){
+ by('print').innerHTML=`<div class="eyebrow">Central da Qualidade · Demonstração · Dados fictícios</div><h1>${h}</h1>${s}`
+ window.print()
+}
+
+
+const statuses=['Aguardando envio','Em validação','Concluída','Para ajuste']
+const stateTag=s=>chip(statuses[s],['amber','blue','green','red'][s])
+const plans=[
+ [1,'Separar volumes por perfil','Sinalizar a entrada da linha e verificar a separação dos volumes pequenos no início de cada turno.',[1,4,9],[1,1,2],22],
+ [0,'Identificar posições por destino','Revisar a identificação das posições e conferir o destino de cada lote antes da transferência.',[0,8],[0,2],21],
+ [3,'Restabelecer a ordem de expedição','Identificar o lote mais antigo e checar a sequência antes da liberação.',[2,6,10],[2,0,3],26],
+ [4,'Conferir etiquetas de devolução','Retirar etiquetas antigas e conferir o destino da devolução com o time.',[3,7,11],[2,1,0],28],
+ [2,'Revisar a base de acomodação','Organizar a primeira camada e verificar o apoio lateral antes de avançar.',[1,4,5],[0,2,1],27],
+ [6,'Conferir identificação na entrada','Reforçar a rotina de identificação com o time e conferir o primeiro lote.',[0,8],[2,2],16],
+ [5,'Demarcar rotas de saída','Separar os destinos e conferir a posição antes do início do carregamento.',[2,6,10],[2,2,2],14]
+].map(([q,title,goal,owners,states,due],i)=>({id:i,q,title,goal,due:'2027-03-'+due,w:i<5?12:8,owners}))
+const returns=[], marked={},drafts={},feedback={},historyNotes=['Identificamos as posições e conferimos o fluxo com a equipe.','Revimos o procedimento na abertura do turno.','Separamos os lotes e conferimos a aplicação do padrão.']
+function addReturn(p,l,s=0){
+ const r={id:returns.length,p,l,s,log:[],active:true}
+ if(s)r.log.push({text:p.id===0&&l===4?'Conversei com o time na abertura do turno.':historyNotes[(p.id+l)%3],date:'2027-03-'+String(Math.max(10,+p.due.slice(-2)-1)).padStart(2,'0'),proof:!(p.id===0&&l===4),s,reply:s===3?'Inclua a evidência da sequência corrigida.':''})
+ returns.push(r);return r
+}
+const seeds=[[1,1,2],[0,2],[2,0,3],[2,1,0],[0,2,1],[2,2],[2,2,2]]
+plans.forEach((p,i)=>p.owners.forEach((l,j)=>addReturn(p,l,seeds[i][j])))
+const latest=r=>r.log[r.log.length-1],active=()=>returns.filter(r=>r.active),pending=r=>[0,3].includes(r.s),late=r=>pending(r)&&r.p.due<refDate
+const complete=p=>p.owners.length>0&&p.owners.every(i=>active().some(r=>r.p===p&&r.l===i&&r.s===2))
+const canSee=r=>manager()||r.l===role-3
+let af=1,progressMode=0,own=false,hist=false
+const actionRows=()=>active().filter(canSee).filter(r=>matches(r.p.w,'aw')&&matches(topics[r.p.q].a,'aa')&&matches(leaders[r.l].t,'at')&&norm(r.p.title+' '+leaders[r.l].name).includes(norm(f.as||'')))
+const weekOpts=()=>[['','Todas as auditorias'],...uniq(plans.map(p=>p.w)).sort((a,b)=>b-a).map(w=>[w,comm(w)])]
+const info=r=>row(chip(weekName(r.p.w)) +btn('question:'+r.p.q,'P'+(r.p.q+1)+' · '+area[topics[r.p.q].a],'plain small')+(late(r)?chip('Em atraso','red'):''))
+const showNC=(q,id)=>modal('Não conformidade encontrada',chip('P'+(q.id+1)+' · '+area[q.a])+'<h2 style="margin-top:14px">'+q.name+'</h2><p>'+findings[q.id]+'</p>'+note('<b>Processo auditado</b><br>'+q.q)+details('Como foi auditado',q.how,true)+art(q.id,1)+'<small>Ilustração de exemplo · Registro fictício</small>'+(id!=null?tools(btn('detail:'+id,'Voltar ao registro')):''))
+function proof(r,x,j){
+ return div('media',btn(`proof:${r.id}:${j}:0`,icon(0)+' Ata da reunião')+(x.proof?btn(`proof:${r.id}:${j}:1`,art(r.p.q)+'Ver evidência'):''))
+}
+const record=(r,x,j)=>between(stateTag(x.s),`<small>Enviado em ${short(x.date)}</small>`)+`<p style="margin-top:10px">${esc(x.text)}</p>`+proof(r,x,j)+(x.reply?note('<b>Retorno da Qualidade</b><br>'+esc(x.reply),x.s===2?'tint':'alert'):'')
+function actionCard(r){
+ const p=r.p,x=latest(r),key=r.id+'-'+r.log.length
+ const head=between(info(r),chip('Prazo '+short(p.due),late(r)?'red':''))+`<h3>${esc(p.title)}</h3>`+between(`<b>${agency(r.l)}</b>`,btn('nc:'+p.q,'Ver NC encontrada','plain small'))
+ let body=x?details('Orientação da ação',esc(p.goal),!manager())+record(r,x,r.log.length-1):stateTag(r.s)+note(esc(p.goal))
+ if(r.s===1&&admin()&&!hist)body+=memo('reply'+r.id,'Comentário da validação',feedback[r.id]||'','data-reply="'+r.id+'" placeholder="Oriente a liderança, se necessário"')+between(tools(btn('ok:'+r.id,'Validar e concluir','primary')+btn('adjust:'+r.id,'Solicitar ajuste')),tools([1,2].map((v,i)=>btn(`mark:${r.id}:${v}`,['👍','👎'][i],marked[key]===v?'selected small':'small',`aria-label="${i?'Exemplo a revisar':'Reconhecer retorno'}" aria-pressed="${marked[key]===v}"`)).join('')))
+ else if(manager()&&admin()&&marked[key])body+=note(marked[key]===1?'👍 Exemplo para reconhecimento':'👎 Exemplo para revisão')
+ else if(r.s===1&&!manager())body+=note('Aguarde a análise da Qualidade.')
+ if(!manager()&&pending(r)&&!hist)body+=tools(btn('send:'+r.id,r.s===3?'Ajustar e reenviar':'Registrar acompanhamento','primary'))
+ if(manager()&&pending(r)&&!hist&&leaders[r.l].active)body+=tools(btn('aslead:'+r.id,'Simular como responsável','small'))
+ if(r.log.length>1)body+=details('Envios anteriores ('+(r.log.length-1)+')',flat(r.log.slice(0,-1),(item,j)=>div('tile',record(r,item,j))))
+ return panel('',head+body,'topline')
+}
+function actionsPage(){
+ const rows=actionRows(),shown=hist?rows.filter(r=>r.log.length):rows.filter(r=>af===4||af===0&&pending(r)||af===1&&r.s===1||af===2&&r.s===2||af===3&&late(r))
+ return title(menu[0],manager()?'Confira os retornos por responsável e acompanhe o que falta.':'Escolha uma ação para registrar seu acompanhamento.',tools(btn('toggleFilters',icon(13)+' Filtros')+btn('hist','Retornos enviados',hist?'selected':'')))+
+ (admin()&&af===1&&!hist?details('Como testar o fluxo de validação','Na ação de separação por perfil, valide o retorno da liderança B. Na liderança E, escreva o que falta e solicite um ajuste. Selecione Liderança E no topo, faça o reenvio e volte à Qualidade para validar. Veja o fechamento em Gerenciar planos.'):'')+
+ (f.expanded?panel('',fields(select('aw','Auditoria',weekOpts(),f.aw)+select('aa','Processo',areas,f.aa)+select('at','Turno',shifts,f.at)+input('as','Buscar ação ou liderança',f.as,'data-filter'))+btn('clearA','Limpar filtros','small')):'')+
+ stats([['Aguardando retorno',rows.filter(pending).length,'Inclui ajustes','af:0',af===0&&!hist],['Envios em validação',rows.filter(r=>r.s===1).length,'Aguardam análise','af:1',af===1&&!hist],['Concluídas',rows.filter(r=>r.s===2).length,'Retornos aprovados','af:2',af===2&&!hist],['Em atraso',rows.filter(late).length,'Envio pendente','af:3',af===3&&!hist]])+
+ between(`<h2>${hist?'Retornos enviados':(['Aguardando retorno','Em validação','Concluídas','Em atraso','Todas as ações'][af])} · ${shown.length}</h2>`,btn('af:4','Todas as ações','plain'))+
+ (shown.length?grid(flat(shown,actionCard)):empty('Nenhum retorno nesta situação.'))+
+ (!manager()?btn('template',icon(12)+' Padrão de envio das ações'):'')
+}
+function sendForm(r){
+ if(manager()||!canSee(r)||!pending(r))return
+ const draft=drafts[r.id]||{}
+ modal('Registrar acompanhamento',info(r)+`<h2>${esc(r.p.title)}</h2>`+note(esc(r.p.goal))+details('Orientação à liderança','Apresente o padrão ao time e confira a correção no posto. Registre o que foi feito e como verificou a mudança.',true)+
+ memo('account','Execução e acompanhamento',draft.text||'Orientei o time na abertura do turno, sinalizei as posições e conferi os primeiros lotes.','data-draft="'+r.id+'"')+
+ `<h3 style="margin-top:15px">Ata da reunião</h3><small>Baixe o modelo abaixo. Use somente os exemplos da simulação.</small>`+
+ `<label class="check"><input type="checkbox" id="minutes" data-draft="${r.id}" ${draft.minutes?'checked':''}>Anexar ata fictícia</label>`+btn('minutes:'+r.id,icon(12)+' Baixar modelo de ata','small')+
+ `<h3 style="margin-top:15px">Evidência fotográfica</h3><label class="check"><input type="checkbox" id="photo" data-draft="${r.id}" ${draft.photo?'checked':''}>Anexar exemplo da correção</label>`+art(r.p.q)+
+ '<small>O rascunho fica nesta sessão. Não insira dados reais.</small>'+div('pills',btn('submit:'+r.id,'Enviar evidências','primary')+btn('cancel','Voltar')))
+}
+function minutes(r){
+ const p=r.p,q=topics[p.q],n=[40,70,40,20][q.a]
+ printSheet('Ata da reunião · '+esc(p.title),`<p>${agency(r.l)} · Unidade Modelo · ${comm(p.w)} · ${new Date().toLocaleString('pt-BR')}</p>`+note(esc(p.goal))+`<table><thead><tr><th>Nº</th><th>Nome</th><th>Assinatura</th></tr></thead><tbody>${ids(n,i=>`<tr><td width="8%">${i+1}</td><td width="48%"></td><td></td></tr>`).join('')}</tbody></table>`)
+}
+function progressRows(){
+ let rows=active().filter(r=>matches(r.p.w,'pw')&&matches(leaders[r.l].t,'pt')&&matches(topics[r.p.q].a,'pa')&&matches(r.l,'pl')&&(!own||role===1&&leaders[r.l].t===0||!manager()&&r.l===role-3))
+ if(progressMode){const who=uniq(rows.filter([null,pending,late,r=>r.s===1][progressMode]).map(r=>r.l));rows=rows.filter(r=>who.includes(r.l))}
+ return rows
+}
+function counts(rs){let done=rs.filter(r=>r.s===2).length;return [pct(done,rs.length),done,rs.filter(pending).length,rs.filter(late).length,rs.filter(r=>r.s===1).length]}
+const statusSummary=rs=>{let [pc,n,p,l,v]=counts(rs);return `${pc} concluído · ${n}/${rs.length} aprovações · ${p} pendentes (${l} em atraso) · ${v} em validação`}
+function progressPage(){
+ const rows=progressRows(),c=counts(rows),byLeader=group(rows,r=>r.l),byArea=group(rows,r=>topics[r.p.q].a)
+ const block=(list,leader)=>flat(list,([i,items])=>line(leader&&manager()?btn('pending:'+i,agency(i),'plain'):leader?agency(i):area[i],statusSummary(items)+bar(counts(items)[1],items.length,'#168568'),chip(counts(items)[0],'green')))||empty('Nenhuma entrega neste filtro.')
+ return title(menu[1],'Avanço por liderança e por processo.',tools((role===1||!manager()?btn('own',role===1?'Meu progresso · equipe':'Meu progresso',own?'selected':''):'')+(manager()?btn('summary','Gerar resumo','primary'):'')+btn('clearP','Limpar filtros')))+
+ fields(select('pw','Auditoria',weekOpts(),f.pw)+select('pt','Turno',shifts,f.pt)+select('pa','Área',areas,f.pa)+select('pl','Liderança',[['','Todas as lideranças'],...leaders.map((l,i)=>[i,l.name])],f.pl))+
+ tabs('progress',['Todos','Envio pendente','Em atraso','Em validação'],progressMode)+
+ div('compact',flat(['Conclusão geral','Concluídas','Envio pendente','Em atraso','Em validação'],(s,i)=>`<span><b>${c[i]}</b> ${s}</span>`))+
+ panel('Progresso por liderança',block(byLeader,true))+panel('Resumo por setor',block(byArea,false))
+}
+function summaryText(){
+ const rows=progressRows()
+ return ['Acompanhamento das ações · Simulação',[...['pw','pt','pa','pl'].map(k=>by(k)?.selectedOptions[0]?.textContent),['Todos','Envio pendente','Em atraso','Em validação'][progressMode],own?'Minha equipe':''].filter(Boolean).join(' · '),statusSummary(rows),'Por liderança',...group(rows,r=>r.l).map(([i,rs])=>agency(i)+'\n'+statusSummary(rs)),'Por setor',...group(rows,r=>topics[r.p.q].a).map(([i,rs])=>area[i]+'\n'+statusSummary(rs))].join('\n\n')
+}
+function summaryView(){
+ const text=summaryText()
+ modal('Resumo do filtro ativo',tools(btn('copy','Copiar texto','primary')+btn('png','Baixar imagem')+btn('copyimg','Copiar imagem'))+`<textarea id="summary" readonly rows="8" style="margin:12px 0">${esc(text)}</textarea><canvas id="canvas"></canvas>`)
+ const canvas=by('canvas'),ctx=canvas.getContext('2d'),lines=[]
+ for(const line of text.split('\n')){
+  if(!line){lines.push('');continue}
+  ctx.font='bold 24px Arial';let current=''
+  for(const word of line.split(' ')){if(ctx.measureText(current+' '+word).width>1070){lines.push(current);current=''}current+=(current?' ':'')+word}
+  lines.push(current)
+ }
+ canvas.width=1200;canvas.height=140+lines.length*34;ctx.fillStyle='#f6f8fb';ctx.fillRect(0,0,1200,canvas.height);ctx.fillStyle='#162e50';ctx.fillRect(0,0,1200,100)
+ lines.forEach((l,i)=>{ctx.font=i===0?'bold 34px Arial':l.startsWith('Por ')?'bold 27px Arial':l.includes('aprovações')?'22px Arial':'bold 23px Arial';ctx.fillStyle=i===0?'white':l.startsWith('Por ')?'#c4361b':'#172e50';ctx.fillText(l,48,!i?62:99+34*i)})
+}
+
+
+let indicators=false,picked=[],qualityType=0,guideType=0
+const keyQ=k=>(indicators?'i':'q')+k
+function criteria(items,term){
+ let words=norm(term).replace(/[?.,]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['qual','quais','dos','das','para','por','foram','com','tem','que','onde','como','uma','mais','processo','indicador','desvios','estao','houve','sobre','perguntas','apareceu','ncs'].includes(w))
+ return words.every(w=>norm(items).includes(w))
+}
+function rowsQ(){
+ const g=k=>f[keyQ(k)],lo=+g('from')||0,hi=+g('until')||99
+ return checks.filter(r=>r.w>=lo&&r.w<=hi&&matches(r.a,keyQ('area'))&&matches(r.t,keyQ('turn'))&&(!qualityType||type(r.w)===['','Gemba','Auditoria'][qualityType]))
+}
+const onlyNC=rows=>rows.filter(r=>r.n>0)
+const searched=rows=>onlyNC(rows).filter(r=>(!picked.length||picked.some(k=>r.q.kpi.includes(k)))&&criteria([r.q.name,r.q.q,r.q.how,area[r.a],findings[r.q.id],...r.q.kpi,'P'+(r.q.id+1)].join(' '),f.iterm||''))
+const evals=rs=>group(rs,r=>r.w+'-'+r.t)
+const qscore=rs=>mean(evals(rs).map(([,a])=>mean(a.map(r=>r.score))))
+const indNames=uniq(topics.flatMap(q=>q.kpi))
+function qFilters(){
+ const opts=weeks.filter(w=>!qualityType||type(w)===['','Gemba','Auditoria'][qualityType]).map(w=>[w,comm(w)])
+ const field=(k,t,o)=>select(keyQ(k),t,o,f[keyQ(k)])
+ return tabs('qtype',['Juntos','Gemba','Auditoria'],qualityType)+fields(field('from','Semana inicial',[['','Desde o início'],...opts])+field('until','Semana final',[['','Até a última'],...opts])+field('turn','Turno',shifts)+field('area','Processo',areas))
+}
+const palette=['#e04b27','#1264a2','#13856b']
+function evolution(rs){
+ const ws=uniq(rs.map(r=>r.w)),ts=uniq(rs.map(r=>r.t)),x=i=>300+(i-(ws.length-1)/2)*Math.min(105,490/Math.max(1,ws.length-1))
+ const points=ts.map(t=>ws.map((w,i)=>{const v=qscore(rs.filter(r=>r.t===t&&r.w===w));return {v,w,t,x:x(i)+(ts.length===1?0:(t-1)*13),y:158-(v-7)*43}}))
+ const labels=flat(ws,w=>line(weekName(w),type(w),flat(ts,t=>chip(turn[t]+' · '+fmt(qscore(rs.filter(r=>r.t===t&&r.w===w)))))))
+ const dots=flat(points,pts=>`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" stroke="${palette[pts[0].t]}" stroke-width="2" fill="none" opacity=".65"/>`+flat(pts,p=>`<g fill="${palette[p.t]}" stroke="white" stroke-width="1.5"><title>${turn[p.t]} · ${type(p.w)} · ${fmt(p.v)}</title>${p.w%4?`<circle cx="${p.x}" cy="${p.y}" r="6"/>`:`<rect x="${p.x-6}" y="${p.y-6}" width="12" height="12" rx="1"/>`}${ts.length===1?`<text x="${p.x}" y="${p.y-11}" text-anchor="middle" stroke="none" font-size="14">${fmt(p.v)}</text>`:''}</g>`))
+ return tools(flat(ts,t=>`<b style="color:${palette[t]}">● ${turn[t]}</b>`)+'<small>○ Gemba　□ Auditoria</small>')+
+ `<svg class="graph" viewBox="0 0 600 200" role="img" aria-label="Notas por semana e turno">${flat([7,8,9,10],n=>`<text x="3" y="${163-(n-7)*43}" font-size="14">${n}</text><path d="M32 ${158-(n-7)*43}h560" stroke="#dce4ed"/>`)}${flat(ws,(w,i)=>`<text x="${x(i)}" y="188" text-anchor="middle" fill="#31496a" font-size="15">${weekName(w)}</text>`)}${dots}</svg>`+details('Notas por semana',labels)
+}
+const countBy=(rs,fn)=>group(rs,fn).sort((a,b)=>b[1].length-a[1].length)
+function qualityPage(){
+ const rs=rowsQ(),ncs=onlyNC(rs)
+ const head=title(indicators?'Indicadores relacionados':menu[2],indicators?'Escolha até três indicadores ou pesquise as ocorrências.':'Notas, não conformidades e principais desvios por período.',tools(btn('ind',indicators?'← Visão geral':'Indicadores relacionados','primary')+btn('report',icon(12)+' Baixar relatório')+btn('qclear','Limpar filtros')))+qFilters()
+ if(!rs.length)return head+empty('Não há avaliação neste intervalo. Confira as semanas.')
+ if(indicators){
+  const found=searched(rs)
+  const cards=indNames.map((k,i)=>({k,i,a:ncs.filter(r=>r.q.kpi.includes(k))})).filter(x=>x.a.length).sort((a,b)=>b.a.length-a.a.length)
+  return head+input('iterm','Consultar NCs do período',f.iterm,'data-filter placeholder="Ex. Packing Productivity, FIFO ou posição" style="width:100%"')+
+  between(`<p>${ncs.length} perguntas com desvio · ${evals(rs).length} avaliações</p>`,btn('resetInd','Limpar seleção','plain'))+
+  grid(flat(cards,({k,i,a})=>btn('pick:'+i,`<span>${k}<strong>${a.length} registros</strong><small>Frequência · ${pct(evals(a).length,evals(rs).length)} das avaliações</small><small>Participação nas NCs</small></span>${ring(a.length,ncs.length)}`,'indic '+(picked.includes(k)?'selected':''),`aria-pressed="${picked.includes(k)}"`)))+
+  `<p>Uma ocorrência pode estar relacionada a vários indicadores. A seleção conta cada registro uma única vez.</p>`+
+  div('pills',flat(picked,k=>chip(k,'orange')))+
+  panel('NCs relacionadas · '+found.length,(found.length?flat(found,ncRow):empty('Nenhum registro para a pesquisa.'))+tools(btn('report',icon(12)+' Baixar relatório do recorte','primary')))
+ }
+ const byProcess=group(rs,r=>r.a)
+ const breakdown=flat(byProcess,([a,rows])=>line(area[a],bar(onlyNC(rows).length,ncs.length)+flat(uniq(rows.map(r=>r.t)),t=>` ${turn[t]} · ${onlyNC(rows.filter(r=>r.t===t)).length}　`),btn('process:'+a,onlyNC(rows).length+' NCs','small')))
+ const scores=flat(byProcess,([a,rows])=>line(area[a],bar(qscore(rows),10,'#147f69'),chip(fmt(qscore(rows),2),'green')))
+ const bad=flat(countBy(ncs,r=>r.q.id).slice(0,5),([i,a])=>line(topics[i].name,bar(a.length,ncs.length),btn('topic:'+i,a.length+' →','small')))
+ return head+stats([['Avaliações',evals(rs).length,'Por semana e turno'],['Nota média',fmt(qscore(rs),2),'Escala de 0 a 10'],['NCs do período',ncs.length,'Ver registros →','allNC'],['Amostras com NC',pct(sum(rs.map(r=>r.n)),sum(rs.map(r=>r.q.sample))),'Itens verificados']])+
+ grid(panel('Evolução por turno',evolution(rs))+panel('NCs por processo',breakdown)+panel('Notas por processo',scores)+panel('Principais desvios',bad||empty('Sem desvios')))+
+ panel('Qualidade dos turnos',flat(group(rs,r=>r.t),([i,a])=>line(turn[i],`${evals(a).length} avaliações · ${onlyNC(a).length} registros com NC`,chip(fmt(qscore(a),2),'blue'))))+
+ note('Notas e amostras ilustrativas. Cada avaliação reúne as perguntas de um turno na semana. A relação com um indicador orienta a investigação de causa.')
+}
+const ncRow=r=>line(r.q.name,`${comm(r.w)} · ${turn[r.t]} · ${area[r.a]} · ${r.n}/${r.q.sample} itens`,btn('detail:'+r.id,'Consultar →','small'))
+function ncDetail(id){
+ const r=checks.find(a=>a.id===id),rs=rowsQ().filter(a=>a.t===r.t&&a.w===r.w),p=plans.find(p=>p.w===r.w&&qs(p).includes(r.q.id))
+ modal('Não conformidade encontrada',chip(comm(r.w))+' '+chip(turn[r.t])+'<h2 style="margin-top:14px">'+r.q.name+'</h2>'+findings[r.q.id]+stats([['Amostras com desvio',r.n+'/'+r.q.sample],['Nota do processo',fmt(qscore(rs.filter(a=>a.a===r.a)),2)],['Participação nas NCs',pct(1,onlyNC(rs).length)]])+note('<b>Processo auditado · '+area[r.a]+'</b><br>'+r.q.q)+details('Como foi auditado',r.q.how,true)+art(r.q.id,2)+tools(p&&active().some(x=>x.p===p&&canSee(x))?btn('linked:'+p.id,'Ver plano de ação','primary'):chip('Sem ação vinculada neste recorte'))+btn('reportOne:'+id,'Baixar relatório desta NC','plain'))
+}
+
+
+function report(id){
+ const rs=rowsQ(),items=id?onlyNC(rs).filter(r=>r.id===id):indicators?searched(rs):onlyNC(rs)
+ if(!rs.length||!items.length)return warn('Selecione um recorte com não conformidades.')
+ const keys=new Set(items.map(r=>r.id)),corrected=rs.map(r=>keys.has(r.id)?{...r,score:10}:r)
+ const total=sum(items.map(r=>r.n)),sample=sum(rs.map(r=>r.q.sample))
+ const scope=uniq(rs.map(r=>weekName(r.w))).join(', ')+' · '+uniq(rs.map(r=>turn[r.t])).join(', ')+' · '+uniq(rs.map(r=>area[r.a])).join(', ')
+ const detail=indicators?esc([...picked,f.iterm].filter(Boolean).join(' · ')):''
+ const summary=`<h3>${scope}</h3><p>${detail||'Avaliações do período'}</p>`+
+ line('Frequência nas avaliações',`${evals(items).length} de ${evals(rs).length} avaliações`,pct(evals(items).length,evals(rs).length))+
+ line('Incidência nas perguntas',`${items.length} de ${rs.length} perguntas avaliadas`,pct(items.length,rs.length))+
+ line('Representatividade nas NCs',`${items.length} de ${onlyNC(rs).length} registros`,pct(items.length,onlyNC(rs).length))+
+ line('Amostras com estes desvios',`${total} de ${sample} itens observados`,pct(total,sample))+
+ line('Nota média do período','Com os desvios',fmt(qscore(rs),2))+line('Projeção sem estes desvios','Notas simuladas. As perguntas selecionadas passam a 10, mantendo as demais.',fmt(qscore(corrected),2))+
+ `<h2 style="margin-top:18px">Resultados por processo</h2>`+flat(group(items,r=>r.a),([a,list])=>line(area[a],list.length+' registros selecionados',sum(list.map(r=>r.n))+' itens'))
+ modal('Relatório de qualidade',summary+fields(select('nphotos','Ilustrações por NC',[[0,'Sem imagens'],[1,'1 imagem'],[3,'3 imagens lado a lado']],3,false))+btn('pdf',icon(12)+' Imprimir ou salvar em PDF','primary'))
+ report.print=()=>printSheet('Gemba e Auditoria',summary+flat(items,r=>`<section><h3>${weekName(r.w)} · ${turn[r.t]} · ${r.q.name}</h3><p>${type(r.w)} · ${area[r.a]} · ${r.n}/${r.q.sample} itens</p>${findings[r.q.id]}${div('media',ids(+val('nphotos'),i=>art(r.q.id,i)).join(''))}</section>`))
+}
+function checklist(){
+ const list=topics.filter(q=>matches(q.a,'ca')&&criteria([q.q,q.name,q.how,area[q.a],'P'+(q.id+1)].join(' '),f.ct||''))
+ const detail=q=>details(`P${q.id+1} · ${area[q.a]} — ${q.q}`,row(chip('Amostra ilustrativa · '+q.sample)+chip(guideType?'Auditoria':'Gemba'))+note('<b>Como auditar</b><br>'+q.how+(guideType?' Registre a quantidade de itens com desvio e verifique a rastreabilidade.':' Converse com a equipe e observe a prática.'))+tools(flat(q.kpi,k=>btn('explore:'+indNames.indexOf(k),k,'small'))))
+ return title(menu[5],'Consulte o critério e a forma de verificação por processo.')+tabs('guideType',['Gemba','Auditoria'],guideType)+fields(select('ca','Processo',areas,f.ca)+input('ct','Pesquisar',f.ct,'data-filter placeholder="Ex. destino"'))+(list.length?flat(list,detail):empty('Nenhuma pergunta encontrada.'))
+}
+const operations=weeks.flatMap(w=>leaders.flatMap((l,i)=>ids((i*3+w*5+1)%10,j=>({w,l:i,s:(i+w+j)%3,q:topics.filter(q=>q.a===l.a)[j%2]}))))
+const leaderOpts=leaders.map((l,i)=>[i,l.name]),wkOpts=weeks.slice().reverse().map(w=>[w,weekName(w)]),opStates=['Pendente','Em andamento','Concluída']
+function opsPage(){
+ const rs=operations.filter(r=>matches(r.w,'ow')&&matches(r.l,'ol')&&matches(r.s,'os')&&matches(r.q.a,'oa')&&matches(leaders[r.l].t,'ot'))
+ const groupBars=(key,labels)=>{const gs=countBy(rs,key);return flat(gs,([i,a])=>line(labels[i],bar(a.length,gs[0][1].length),chip(a.length)))||empty('Nenhum registro')}
+ return title(menu[3],'Registros de desvios feitos pelas lideranças e andamento das tratativas.',btn('opForm','+ Simular registro','primary'))+
+ fields(select('ow','Semana',[['','Todas'],...wkOpts],f.ow)+select('ot','Turno',shifts,f.ot)+select('oa','Processo',areas,f.oa)+select('ol','Liderança',[['','Todas'],...leaderOpts],f.ol)+select('os','Situação',[['','Todas'],...opStates.map((s,i)=>[i,s])],f.os))+
+ stats([['NCs abertas',rs.length],...opStates.map((s,i)=>[s,rs.filter(r=>r.s===i).length])])+
+ grid(panel('Aberturas por liderança',groupBars(r=>r.l,leaders.map(l=>l.name)))+stack(panel('Aberturas por processo',groupBars(r=>r.q.a,area))+panel('Tipos de desvio',groupBars(r=>r.q.id,topics.map(q=>q.name)))))+
+ details('Consultar registros · '+rs.length,flat(rs.slice().reverse(),r=>line(r.q.name,weekName(r.w)+' · '+agency(r.l),chip(opStates[r.s],['amber','blue','green'][r.s]))))
+}
+function opForm(l=manager()?1:role-3,w=+f.ow||12){
+ const opts=topics.filter(q=>q.a===leaders[l].a).map(q=>[q.id,q.name])
+ modal('Simular NC operacional',note('O lançamento é fictício e afeta somente os gráficos e a classificação desta sessão.')+fields(select('olx','Liderança',manager()?leaderOpts:[[l,leaders[l].name]],l,false)+select('owx','Semana',wkOpts,w,false))+fields(select('oqx','Tipo de desvio',opts,opts[0][0],false)+select('osx','Tratativa',opStates.map((x,i)=>[i,x]),0,false))+btn('saveOp','Registrar exemplo','primary'))
+}
+function rankData(){
+ const w=+f.rw||12
+ return leaders.map((l,i)=>{
+  const ev=checks.filter(r=>r.w===w&&r.t===l.t&&r.a===l.a),rs=active().filter(r=>r.p.w===w&&r.l===i),sent=rs.filter(r=>[1,2].includes(r.s))
+  const n=operations.filter(r=>r.w===w&&r.l===i).length,delays=rs.map(r=>Math.max(0,Math.round((Date.parse(pending(r)?refDate:latest(r).date)-Date.parse(r.p.due))/86400000)))
+  const delay=Math.max(0,...delays),factor=Math.max(0,1-delay*.15)
+  const score=qscore(ev),actions=rs.length?10*sent.length/rs.length*factor:10,bonus=Math.min(2,n*2/8)
+  const early=sent.length?Math.max(...sent.map(r=>(Date.parse(r.p.due)-Date.parse(latest(r).date))/86400000)):0
+  return {i,l,n,w,score,actions,bonus,delay,early,nc:onlyNC(ev).length,total:Math.min(10,(score+actions)/2+bonus),sent:sent.length,size:rs.length}
+ }).filter(x=>matches(x.l.t,'rt')&&matches(x.l.a,'ra')).sort((a,b)=>b.total-a.total||a.nc-b.nc||b.early-a.early||b.n-a.n)
+}
+function rankPage(){
+ const rs=rankData(),w=+f.rw||12
+ return title(menu[4],type(w)+' · '+weekName(w)+' · Selecione uma liderança para abrir a composição.')+
+ fields(select('rw','Semana',wkOpts,w)+select('rt','Turno',shifts,f.rt)+select('ra','Processo',areas,f.ra))+
+ (rs.length?panel('Destaques da semana',div('podium',flat([1,0,2].filter(i=>rs[i]),i=>btn('rank:'+rs[i].i,`<span class="place">${i+1}º lugar</span><strong>${fmt(rs[i].total,2)}</strong>${rs[i].l.name}`,(i===0?'gold':''),`style="min-height:${153-i*25}px"`))))+
+ panel('Classificação',flat(rs,(x,k)=>line(btn('rank:'+x.i,`${k+1}º · ${x.l.name}`,'plain'),`${turn[x.l.t]} · ${area[x.l.a]} · ${x.n} NCs operacionais`,btn('rank:'+x.i,fmt(x.total,2)+' →','small')))):empty('Sem participantes neste filtro.'))+
+ note('<b>Exemplo de cálculo</b> · 50% da avaliação semanal e 50% das ações, com bônus de até 2 pontos pela participação. Teto de 10. Os valores e as avaliações são fictícios.')
+}
+function rankDetail(i){
+ const x=rankData().find(r=>r.i===i)
+ modal(x.l.name+' · '+weekName(x.w),stats([['Nota final',fmt(x.total,2)],['Desvios na avaliação',x.nc]])+
+ line(type(x.w)+' · 50%',fmt(x.score,2)+' de 10',fmt(x.score/2,2))+
+ line('Ações · 50%',x.size?`${x.sent} de ${x.size} envios válidos · maior atraso ${x.delay} dia(s)`:'Sem ação atribuída nesta semana',fmt(x.actions/2,2))+
+ line('Bônus de participação',x.n+' registros · meta simulada de 8','+'+fmt(x.bonus,2))+note('Neste exemplo, cada dia de atraso reduz a parcela de ações em 15% da base, até o limite de 100%. A classificação considera a nota antes do arredondamento. Em caso de empate, compara desvios de processo, antecedência do envio e participações.'))
+}
+
+
+const notices=[
+ {h:'Como demonstrar a correção',body:'Mostre o que mudou no posto de trabalho, explique a verificação e inclua a ata do alinhamento. Confira o modelo antes de enviar.',pin:true},
+ {h:'Ciclo de indicações 5S',body:'Indique um prefeito e um suplente por equipe. Confira primeiro se uma liderança parceira já registrou a dupla.',pin:false},
+ {h:'Consulta de padrões',body:'Em Como somos auditados, escolha um processo para consultar as perguntas e abrir os indicadores relacionados.',pin:false}
+],seen=new Set()
+const example=()=>`<h2>Registro de acompanhamento</h2><p>Descreva o problema, a medida aplicada e como verificou a correção.</p>`+note('<b>Exemplo</b><br>Separamos os volumes por destino e sinalizamos as posições. Na primeira conferência, todos os lotes estavam no local correto. A equipe repetirá a verificação na troca de turno.')+art(1,1)+line('Ata da reunião','Documenta o alinhamento com o time.')+line('Evidência da execução','Mostra a mudança no posto e o resultado da verificação.')
+function newsPage(){
+ return title(menu[6],'Comunicados e materiais de apoio.',admin()?btn('news','+ Novo aviso','primary'):'')+tools(btn('template',icon(12)+' Baixar padrão de envio'))+
+ stack(flat(notices.map((n,i)=>({...n,i})).sort((a,b)=>b.pin-a.pin||b.i-a.i),n=>{
+ const read=seen.has(role+'-'+n.i)
+ return panel('',between(row((n.pin?chip('Destaque','orange'):'')+chip(read?'Lido':'Novo',read?'':'blue')),admin()?btn('news:'+n.i,'Editar','small'):'')+`<h3>${esc(n.h)}</h3><p>${esc(n.body)}</p>`+tools((!read?btn('read:'+n.i,'Marcar como lido','small'):'')+btn('nav:'+([0,7,5][n.i]??0),['Ver ações','Ver indicações','Consultar checklist'][n.i]||'Ver ações','plain')),n.pin?'topline':'')
+ }))
+}
+function newsEdit(i){
+ const n=notices[i]||{}
+ modal('Aviso de demonstração',stack(input('nh','Assunto',n.h)+memo('nb','Mensagem fictícia',n.body)+check('np','Destacar aviso',n.pin)+btn('saveNews:'+(n.h?i:notices.length),'Publicar na simulação','primary')))
+}
+function check(id,label,yes){return `<label class="check"><input id="${id}" type="checkbox" ${yes?'checked':''}>${label}</label>`}
+let tab5=0
+const pairs=[[1,4]],votes={1:[2,3],0:[0,1],6:[6,7],9:[8,9],10:[10,11]},staff=ids(36,i=>[i,'Pessoa '+String(i+1).padStart(2,'0')+' · ID SIM-'+(101+i)])
+const team=i=>pairs.find(a=>a.includes(i))||[i],covered=i=>team(i).find(j=>votes[j]),pickLeader=()=>manager()?+(f.who5??1):role-3
+function fivePage(){
+ const i=pickLeader(),l=leaders[i],j=covered(i),v=votes[j]||[],pair=team(i)
+ const opts=[['','Selecione uma pessoa'],...staff]
+ let head=title(menu[7],'Uma dupla por equipe, área e turno. As ações de auditoria permanecem individuais.')+tabs('five',['Indicar','Painel','Meus pares'],tab5)
+ if(tab5===1){
+ const rows=leaders.map((x,i)=>i).filter(k=>matches(leaders[k].a,'fa')&&matches(leaders[k].t,'ft')&&matches(covered(k)!=null?1:0,'fs'))
+ const done=rows.filter(k=>covered(k)!=null).length
+ return head+fields(select('fa','Área',areas,f.fa)+select('ft','Turno',shifts,f.ft)+select('fs','Cobertura',[['','Todas'],[0,'Pendente'],[1,'Atendida']],f.fs))+
+ stats([['Lideranças',rows.length],['Cobertura',pct(done,rows.length)],['Pendentes',rows.length-done],['Duplas únicas',uniq(rows.map(covered).filter(x=>x!=null)).length]])+
+ panel('Indicações por liderança',flat(rows,k=>{
+ const owner=covered(k),x=votes[owner],info=x?`<br>Prefeito · ${staff[x[0]][1]}<br>Suplente · ${staff[x[1]][1]}${owner!==k?'<br>Enviado por '+leaders[owner].name:''}`:''
+ return line(agency(k),area[leaders[k].a]+info,chip(x?'Atendida':'Pendente',x?'green':'amber'))
+ })||empty('Sem resultados.'))
+ }
+ head+=fields((manager()?select('who5','Simular como',leaderOpts,i):'')+line(agency(i),area[l.a],chip('Turno vinculado')))
+ if(tab5===2){
+ const allowed=leaderOpts.filter(([k])=>k!==i&&leaders[k].t===l.t&&leaders[k].a===l.a)
+ return head+panel('Lideranças da mesma área e turno',note('O envio de uma dupla cobre os pares vinculados. Experimente as lideranças B e E, do T2.')+(flat(allowed,([k,n])=>line(n,area[l.a],btn('pair:'+k,pair.includes(k)?'Desvincular':'Vincular','small')))||empty('Sem pares elegíveis neste cenário.')))
+ }
+ return head+panel('Prefeito e suplente',note(j==null?'Escolha duas pessoas diferentes da lista de demonstração.':`Dupla registrada por ${leaders[j].name}. ${pair.length>1?'A indicação cobre a equipe vinculada.':''}`,'tint')+
+ fields(select('mayor','Prefeito · nome e Staff ID',opts,v[0]??'',false)+select('deputy','Suplente · nome e Staff ID',opts,v[1]??'',false))+
+ (j==null||j===i?btn('vote',j==null?'Salvar indicação':'Atualizar indicação','primary'):btn('five:1','Ver painel')))+note('Cada participante aparece em uma única função neste ciclo.')
+}
+
+
+const qs=p=>p.qs||[p.q]
+function plansPage(){
+ const ps=plans.filter(p=>matches(p.w,'mw')&&matches(topics[p.q].a,'ma'))
+ return title(menu[8],'Cada responsável registra seu próprio retorno. O plano fecha após todas as aprovações.',btn('editPlan','+ Criar plano','primary'))+
+ fields(select('mw','Auditoria',weekOpts(),f.mw)+select('ma','Processo',areas,f.ma))+
+ grid(flat(ps,p=>{const rs=active().filter(r=>r.p===p)
+ return panel('',between(chip(weekName(p.w)+' · '+area[topics[p.q].a]),chip(complete(p)?'Concluída':rs.some(late)?'Em atraso':'Em andamento',complete(p)?'green':rs.some(late)?'red':'blue'))+
+ `<h3>${esc(p.title)}</h3><p>${esc(p.goal)}</p>`+line('Prazo · '+short(p.due),qs(p).map(q=>'P'+(q+1)).join(' · '),btn('editPlan:'+p.id,'Editar','small'))+
+ bar(rs.filter(r=>r.s===2).length,rs.length)+details(statusSummary(rs),flat(rs,r=>line(agency(r.l),'',stateTag(r.s)))+flat(returns.filter(r=>r.p===p&&!r.active),r=>line(agency(r.l),'Fora do plano · '+r.log.length+' envio(s) preservado(s)'))))
+ })||empty('Nenhum plano neste filtro.'))
+}
+function planEdit(i){
+ const p=plans[i],a=p?topics[p.q].a:0
+ modal(p?'Editar plano':'Novo plano',stack(input('ph','Ação',p?.title)+memo('pg','Orientação',p?.goal)+
+ fields(select('wPlan','Auditoria',weekOpts().slice(1),p?.w??12,false)+input('pd','Prazo',p?.due||'2027-03-30','type="date"'))+
+ select('aPlan','Processo',areas.slice(1),a,false)+'<div id="planChoices">'+planChoices(a,p)+'</div>'+
+ note('A alteração vale apenas nesta sessão. Os envios anteriores ficam preservados ao retirar uma atribuição.')+
+ btn('savePlan:'+(p?i:plans.length),'Salvar plano','primary')))
+ if(p){by('aPlan').disabled=true;by('wPlan').disabled=true}
+}
+function planChoices(a,p){
+ return '<h3>Perguntas relacionadas</h3>'+flat(topics.filter(q=>q.a===a),q=>check('qbox'+q.id,'P'+(q.id+1)+' · '+q.name,p&&qs(p).includes(q.id)))+
+ '<h3>Responsáveis</h3>'+flat(leaderOpts.filter(([i])=>leaders[i].a===a&&(leaders[i].active||p?.owners.includes(i))),([i])=>check('lbox'+i,agency(i),p?.owners.includes(i)))
+}
+function savePlan(i){
+ const title=val('ph'),goal=val('pg'),due=val('pd'),w=+val('wPlan'),a=+val('aPlan')
+ const questions=topics.filter(q=>q.a===a&&by('qbox'+q.id)?.checked).map(q=>q.id)
+ const owners=leaderOpts.map(([i])=>i).filter(k=>leaders[k].a===a&&by('lbox'+k)?.checked)
+ if(!title||!goal||!due||!questions.length||!owners.length)return warn('Complete a ação, o prazo, a orientação e selecione pergunta e responsável.')
+ const p=plans[i]||{id:i}
+ Object.assign(p,{title,goal,due,w,q:questions[0],qs:questions,owners});plans[i]=p
+ returns.filter(r=>r.p===p).forEach(r=>r.active=owners.includes(r.l))
+ owners.forEach(k=>{if(!returns.some(r=>r.p===p&&r.l===k))addReturn(p,k)})
+ f.ma=f.mw='';finish('Plano salvo e acompanhamento atualizado.')
+}
+function accessPage(){
+ return title(menu[9],'Explore as permissões com perfis fictícios. Nenhuma conta externa é modificada.')+
+ panel('Perfis de acesso',line('Qualidade','Administra, revisa e valida retornos.')+line('Supervisão','Prioriza seu turno e consulta os demais.')+line('Gestão geral','Consulta todos os processos e acompanha os retornos.')+line('Liderança','Registra evidências próprias e consulta o progresso geral.'))+
+ panel('Acessos da liderança',note('Ao pausar um acesso, o perfil sai do seletor. O histórico continua disponível.')+flat(leaders,(l,i)=>line(agency(i),area[l.a],tools(chip(l.active?'Ativo':'Pausado',l.active?'green':'amber')+btn('disable:'+i,l.active?'Pausar':'Reativar','small')))))
+}
+const pages=[actionsPage,progressPage,qualityPage,opsPage,rankPage,checklist,newsPage,fivePage,plansPage,accessPage]
+const about=['Aprove um retorno ou solicite ajuste com uma orientação. Troque de perfil no alto da página para testar o reenvio.','Filtre por turno ou liderança e gere um resumo em imagem ou texto.','Compare as semanas. Em Indicadores relacionados, escolha até três indicadores e baixe o recorte.','Registre um exemplo para ver como o volume altera os gráficos e o ranking.','Selecione um participante para conferir os componentes da nota.','Abra uma pergunta e explore o indicador ligado a ela.','Leia os avisos e consulte o padrão de envio.','Confira a cobertura das equipes e simule uma indicação.','Crie uma ação e vincule perguntas, prazo e responsáveis.','Pause ou reative perfis fictícios sem apagar o histórico.']
+const visible=i=>i<8||i===10||admin()
+const nav=()=>div('nav',flat(menu,(n,i)=>visible(i)?([0,2,5,8].includes(i)?div('groupLabel',({0:'Planos de ação',2:'Indicadores',5:'Orientações',8:'Administração'})[i]):'')+btn('nav:'+i,icon(i)+n+(i===6&&notices.some((_,k)=>!seen.has(role+'-'+k))?'<span class="dot" aria-label="Aviso novo"></span>':''),i===page?'active':'',i===page?'aria-current="page"':''):''))
+function render(){
+ if(!visible(page))page=0
+ by('side').innerHTML=div('brand',logo+'<div><b>Central da Qualidade</b><small>Unidade Modelo</small></div>')+nav()+div('end','<a href="https://nnathanvieira.github.io/gestao-operacional-bi/portfolio/">← Voltar ao portfólio</a><br>'+btn('restart','Reiniciar simulação','plain small'))
+ by('top').innerHTML=logo+div('crumb','Central da Qualidade　/　<b>'+menu[page]+'</b>')+tools(chip('Simulação','orange')+`<select id="profile" aria-label="Simular perfil">${flat(names,(n,i)=>i<3||leaders[i-3].active?`<option value="${i}" ${role===i?'selected':''}>${n}${i>2?' · '+turn[leaders[i-3].t]:''}</option>`:'')}</select>`+btn('nav:10',icon(10),'plain small','aria-label="Guia da Central"'))
+ by('main').innerHTML=pages[page]()
+ by('bottom').innerHTML=flat(['Ações','Progresso','Qualidade','Mais'],(n,i)=>btn(i===3?'more':'nav:'+i,icon(i===3?11:i)+n,Math.min(3,page)===i?'active':''))
+}
+function finish(t,up=false){dismiss();render();if(up)window.scrollTo(0,0);if(t)say(t)}
+function switchRole(i,r){
+ if(i>2&&!leaders[i-3]?.active)return warn('Este perfil está pausado na simulação.')
+ role=i;Object.keys(f).forEach(k=>delete f[k]);hist=false;own=i===1;progressMode=0;tab5=0;af=i===0?1:0
+ if(i===1){f.at='0';f.expanded=true}
+ if(r){page=0;f.aw=r.p.w;f.aa=topics[r.p.q].a;f.expanded=true}
+ if(page===2){indicators=false;picked=[];qualityType=0}
+ finish('Perfil ativo · '+names[i],true)
+}
+function guide(i){
+ guideStep=i;page=i;render();window.scrollTo(0,0)
+ const size=admin()?10:8
+ modal(menu[i],chip((i+1)+' de '+size,'orange')+bar(i+1,size)+note(!manager()&&!i?'Abra uma pendência, registre o acompanhamento e envie as evidências de exemplo.':!manager()&&i===1?'Confira seu progresso e o da equipe.':!admin()&&!i?'Consulte as entregas de cada responsável. A validação é exclusiva da Qualidade.':about[i])+between(btn('cancel','Explorar esta tela','plain'),tools((i?btn('guide:'+(i-1),'Anterior'):'')+btn(i===size-1?'cancel':'guide:'+(i+1),i===size-1?'Concluir':'Próxima','primary'))))
+}
+
+
+const pickNC=rs=>modal('NCs do período · '+rs.length,flat(rs,ncRow)||empty('Nenhum desvio neste recorte.'))
+function act(code){
+ const [k,a,b,c]=code.split(':'),i=Number(a),j=Number(b),r=returns[i],q=topics[i]
+ switch(k){
+ case 'cancel':return dismiss()
+ case 'more':return modal('Central da Qualidade',nav()+btn('restart','Reiniciar simulação','plain'))
+ case 'restart':return modal('Reiniciar a demonstração?',note('Os exemplos serão restaurados e as alterações desta sessão serão descartadas.')+tools(btn('cancel','Voltar')+btn('reset','Reiniciar','primary')))
+ case 'reset':return window.location.reload()
+ case 'nav':
+  if(!visible(i))return
+  if(i===10)return guide(0)
+  page=i;if(page===2){indicators=false;qualityType=0;picked=[];for(const x of ['from','until','area','turn'])delete f['q'+x]}
+  return finish('',true)
+ case 'guide':return guide(i)
+ case 'af':af=i;hist=false;break
+ case 'hist':hist=!hist;break
+ case 'toggleFilters':f.expanded=!f.expanded;break
+ case 'clearA':f.aw=f.aa=f.at=f.as='';break
+ case 'aslead':return switchRole(r.l+3,r)
+ case 'nc':return showNC(q)
+ case 'question':return modal('Processo auditado',chip(area[q.a])+`<h3 style="margin-top:15px">P${i+1} · ${q.q}</h3>`+details('Como foi auditado',q.how,true)+btn('nc:'+i,'Ver NC encontrada','primary'))
+ case 'proof':{
+  if(!canSee(r))return
+  const x=r.log[j]
+  return modal(+c?'Evidência da correção':'Ata da reunião',chip('Exemplo ilustrativo','orange')+`<h3 style="margin-top:16px">${esc(r.p.title)}</h3>`+line(agency(r.l),comm(r.p.w)+' · '+short(x.date))+(+c?art(r.p.q):note(esc(r.p.goal))+line('Participantes','Equipe fictícia · Presença registrada'))+note(esc(x.text)))
+ }
+ case 'send':return sendForm(r)
+ case 'minutes':return minutes(r)
+ case 'submit':{
+  if(manager()||!canSee(r)||!pending(r))return
+  const text=val('account')
+  if(!text||!by('minutes').checked||!by('photo').checked)return warn('Descreva a execução e anexe os dois exemplos.')
+  r.log.push({text,date:refDate,s:1,proof:true,reply:''});r.s=1;delete drafts[i];af=1;hist=false
+  return finish('Enviado para validação. Volte ao perfil Qualidade para revisar.',true)
+ }
+ case 'ok':case 'adjust':{
+  if(!admin()||r.s!==1)return
+  const reply=val('reply'+i)
+  if(k==='adjust'&&!reply){by('reply'+i).focus();return warn('Escreva a orientação antes de solicitar o ajuste.')}
+  r.s=k==='ok'?2:3;Object.assign(latest(r),{s:r.s,reply});delete feedback[i]
+  return finish(k==='adjust'?'Ajuste solicitado. Consulte o retorno no perfil '+leaders[r.l].name+'.':complete(r.p)?'Todos os retornos foram aprovados. Plano concluído.':'Retorno aprovado. O plano ainda tem outras entregas.')
+ }
+ case 'mark':{
+  if(!admin())return
+  const key=i+'-'+r.log.length;marked[key]=marked[key]===j?0:j
+  return finish(marked[key]?'Avaliação privada salva nesta sessão.':'Avaliação removida.')
+ }
+ case 'template':return printSheet('Padrão de envio das ações',example())
+ case 'own':own=!own;if(own)f.pt=f.pl='';break
+ case 'clearP':own=false;progressMode=0;f.pw=f.pt=f.pa=f.pl='';break
+ case 'progress':progressMode=i;break
+ case 'pending':{
+  if(!manager())return
+  const rs=progressRows().filter(x=>x.l===i&&x.s!==2)
+  return modal(agency(i),flat(rs,x=>line(esc(x.p.title),weekName(x.p.w)+' · Prazo '+short(x.p.due)+(late(x)?' · Em atraso':''),stateTag(x.s))+details('Ver acompanhamento',latest(x)?record(x,latest(x),x.log.length-1):esc(x.p.goal)))||empty('Nenhum retorno pendente.'))
+ }
+ case 'summary':if(manager())summaryView();return
+ case 'copy':
+  if(!navigator.clipboard?.writeText){by('summary').select();return warn('Texto selecionado. Use a opção Copiar do navegador.')}
+  return navigator.clipboard.writeText(val('summary')).then(()=>warn('Resumo copiado.')).catch(()=>{by('summary').select();warn('Use a opção Copiar do navegador.')})
+ case 'png':case 'copyimg':
+  return by('canvas').toBlob(async blob=>{
+   if(k==='copyimg'){
+    try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);warn('Imagem copiada.')}catch{warn('Use Baixar imagem neste navegador.')}
+   }else{const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='resumo-simulado.png';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+  })
+ case 'qtype':qualityType=i;for(const key of ['qfrom','quntil','ifrom','iuntil'])if(i&&f[key]&&type(+f[key])!==['','Gemba','Auditoria'][i])f[key]='';break
+ case 'qclear':for(const x of ['from','until','turn','area','term'])f[keyQ(x)]='';qualityType=0;picked=[];break
+ case 'ind':
+  indicators=!indicators
+  if(indicators){for(const x of ['from','until','turn','area'])f['i'+x]=f['q'+x];picked=[];f.iterm=''}
+  return finish('',true)
+ case 'pick':
+  if(picked.includes(indNames[i]))picked=picked.filter(x=>x!==indNames[i])
+  else if(picked.length===3)return warn('Escolha até três indicadores.')
+  else picked.push(indNames[i])
+  break
+ case 'resetInd':picked=[];f.iterm='';break
+ case 'allNC':return pickNC(onlyNC(rowsQ()))
+ case 'process':return pickNC(onlyNC(rowsQ()).filter(x=>x.a===i))
+ case 'topic':return pickNC(onlyNC(rowsQ()).filter(x=>x.q.id===i))
+ case 'detail':return ncDetail(i)
+ case 'reportOne':return report(i)
+ case 'report':return report()
+ case 'pdf':return report.print()
+ case 'linked':return modal('Plano de ação',note(esc(plans[i].goal))+flat(active().filter(x=>x.p.id===i&&canSee(x)),x=>line(agency(x.l),'Prazo · '+short(x.p.due),stateTag(x.s))))
+ case 'guideType':guideType=i;break
+ case 'explore':page=2;indicators=true;qualityType=guideType+1;f.ifrom=f.iuntil=f.iturn=f.iarea=f.iterm='';picked=[indNames[i]];return finish('',true)
+ case 'opForm':return opForm()
+ case 'saveOp':{
+  const x={l:manager()?+val('olx'):role-3,w:+val('owx'),s:+val('osx'),q:topics[+val('oqx')]}
+  operations.push(x);f.rw=f.ow=x.w;f.rt=f.ra=f.ot=f.ol=f.os=f.oa=''
+  return finish('Registro simulado. Ranking atualizado para '+weekName(x.w)+'.')
+ }
+ case 'rank':return rankDetail(i)
+ default:return manage(k,i)
+ }
  render()
 }
-function render(){
- document.querySelectorAll('nav button').forEach((el,i)=>{el.className=view===i?'on':'';el.setAttribute('aria-pressed',view===i)})
- $('#screen').innerHTML=screenView()
- $('#notice').textContent=message
-}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)go(b.dataset.action)})
-const people=['Liderança A','Liderança B','Liderança C']
-const states=['Aguardando envio','Em validação','Concluída','Para ajuste']
-const actions=[
- {title:'Identificar as posições de armazenagem',area:'Estoque',week:'S12',due:'22 mar',issue:'Duas posições estavam sem identificação. Materiais de destinos diferentes ficaram no mesmo espaço.',target:'Sinalizar as posições e conferir se os materiais correspondem às etiquetas.',s:[2,1,1],notes:['Posições identificadas e conferidas.','Instalamos as etiquetas e conferimos cada posição ao fim do turno.','Orientei a equipe na reunião de abertura.'],proof:[1,1,0],feedback:['','','']},
- {title:'Separar volumes por destino',area:'Expedição',week:'S12',due:'24 mar',issue:'Duas rotas compartilhavam a mesma posição na preparação da carga.',target:'Demarcar uma posição por rota e conferir o destino antes do carregamento.',s:[0,2,0],notes:['','Identificamos as duas rotas no piso.',''],proof:[0,1,0],feedback:['','','']}
-]
-let progress=0,filter=1,role=0,kind=0,period=0
-const entries=()=>actions.flatMap((t,i)=>t.s.map((s,j)=>({s,t,i,j}))).filter(x=>view!==0||!role||x.j===role-1)
-function evidence(t,j){
- const before=!t.proof[j]
- return '<div class="tile"><span class="eyebrow">Evidência ilustrativa</span>'+
- (before?'<b>Ata da reunião</b><p>Equipe orientada sobre a nova identificação.</p>':'<svg viewBox="0 0 300 88" role="img" aria-label="Duas posições separadas e etiquetadas" style="display:block;max-width:340px;width:100%;margin:auto">'+['A','B'].map((v,k)=>'<g transform="translate('+(6+148*k)+' 3)"><rect width="138" height="82" rx="6" fill="#e5eaf0"/><rect x="6" y="5" width="126" height="22" rx="3" fill="#25354a"/><text x="69" y="20" font-size="12" text-anchor="middle" fill="white">'+(t.area==='Estoque'?'Posição ':'Rota ')+v+'</text><path fill="#d9ac73" stroke="#95693f" d="M16 35h48v36H16z M74 35h48v36H74z"/><path stroke="#fceac4" stroke-width="8" d="M40 35v36 M98 35v36"/></g>').join('')+'</svg>')+'</div>'
-}
-function item({s,t,i,j}){
- const id=i+'-'+j
- const edit=role&&(s===0||s===3),check=!role&&s===1
- return card('','<div class="spread">'+pill(t.week+' · '+t.area)+'<small>Prazo '+t.due+'</small></div><h2 style="margin-top:14px">'+t.title+'</h2>'+flex('<b>'+people[j]+'</b>'+pill(states[s],['warn','','good','bad'][s]))+
- '<details class="tile"><summary>Ver não conformidade</summary>'+t.issue+'<p class="sub">'+t.target+'</p></details>'+
- (t.notes[j]?'<p class="wrap">'+esc(t.notes[j])+'</p>'+evidence(t,j):'')+
- (t.feedback[j]?note('<b>Orientação da Qualidade</b><br>'+esc(t.feedback[j])):'')+
- (check?'<label for="feedback'+id+'">Comentário da validação</label><textarea rows="2" maxlength="200" id="feedback'+id+'" placeholder="Oriente o ajuste, se necessário"></textarea>'+flex(btn('review-'+id,'Aprovar','main')+btn('return-'+id,'Pedir ajuste'),'filters'):'')+
- (edit?'<p>'+t.target+'</p><label for="note'+id+'">Execução e acompanhamento</label><textarea id="note'+id+'" rows="2" maxlength="200">Sinalizamos as posições e conferimos o destino de cada volume.</textarea><div class="tile">Ata e ilustração do posto disponíveis para este teste.</div>'+btn('send-'+id,'Enviar evidências','main'):'')+
- (role&&s===1?note('Enviado. Aguarde a validação da Qualidade.'):''))
-}
-const audits=[
- ['Gemba','S09',8.1,3,2,1],['Gemba','S10',8.6,2,1,2],['Gemba','S11',9.1,1,2,0],['Auditoria','S12',8.9,2,1,1],
- ['Gemba','S13',9.2,0,1,1],['Auditoria','S14',9.4,1,0,0]
-]
-function screenView(){
- const all=entries(),n=s=>all.filter(x=>x.s===s).length
- if(view===0){
- const filtered=all.filter(x=>filter===4||filter===x.s)
- return heading('Ações da auditoria','Alterne o perfil para acompanhar a entrega até a aprovação.',btn('status-4','Ver todas'))+
- chips('role',['Qualidade',...people],role)+
- stat(states.map((s,i)=>[s,n(i),'','status-'+i,filter===i]))+
- (filtered.length?grid(filtered.map(item).join(''),'columns'):card('','<p class="empty">Nenhum retorno nesta situação.</p>'))+
- note('<b>Experimente</b> · Confira a evidência da liderança C. Se faltar a correção no posto, peça um ajuste. Troque para a liderança C e envie a complementação.')
+
+
+function manage(k,i){
+ switch(k){
+ case 'read':seen.add(role+'-'+i);break
+ case 'news':if(admin())newsEdit(i);return
+ case 'saveNews':
+  if(!admin())return
+  if(!val('nh')||!val('nb'))return warn('Preencha o assunto e a mensagem.')
+  notices[i]={h:val('nh'),body:val('nb'),pin:by('np').checked}
+  names.forEach((_,x)=>seen.delete(x+'-'+i))
+  return finish('Aviso disponível para os perfis desta sessão.')
+ case 'five':tab5=i;break
+ case 'vote':{
+  const x=pickLeader(),a=val('mayor'),b=val('deputy')
+  if(covered(x)!=null&&covered(x)!==x)return warn('Esta equipe já possui uma indicação.')
+  if(!a||!b||a===b)return warn('Escolha uma pessoa diferente para cada função.')
+  if(Object.keys(votes).some(k=>+k!==x&&votes[k].some(v=>v===+a||v===+b)))return warn('Uma dessas pessoas já foi indicada. Escolha outra para evitar acúmulo de funções.')
+  votes[x]=[+a,+b];tab5=1;f.fs=f.fa=f.ft=''
+  return finish('Dupla registrada. Cobertura atualizada.')
  }
- if(view===1)return heading('Acompanhamento das ações','Situação individual e fechamento por processo.')+
- stat([['Conclusão',rate(n(2),all.length)],['Retornos aprovados',n(2)+' de '+all.length],['Envios pendentes',n(0)+n(3)],['Em validação',n(1)]])+
- chips('progress',['Todos','Envio pendente','Em validação','Aprovados'],progress)+grid(actions.map(t=>card(t.area+' · '+t.week,'<h3>'+t.title+'</h3>'+bar(t.s.filter(v=>v===2).length,3)+'<p class="sub">'+(t.s.every(s=>s===2)?'Concluída':'Em aberto')+' · '+t.s.filter(v=>v===2).length+' de 3 aprovados</p>'+(t.s.map((s,j)=>!progress||[[],[0,3],[1],[2]][progress].includes(s)?row(people[j],'',pill(states[s],['warn','','good','bad'][s])):'').join('')||'<p class="tile">Nenhum responsável neste filtro.</p>'))).join(''))+
- note('A conclusão coletiva exige três aprovações. A aprovação de uma pessoa preserva as demais pendências.')
- if(view===2){
- const a=audits.filter((r,i)=>(!kind||r[0]===['','Gemba','Auditoria'][kind])&&(!period||i>=3))
- const counts=[3,4,5].map(k=>a.reduce((s,r)=>s+r[k],0)),total=counts.reduce((s,n)=>s+n,0)
- return heading('Gemba e Auditoria','Avaliações de campo e auditorias por semana.')+chips('kind',['Juntos','Gemba','Auditoria'],kind)+chips('period',['S09 a S14','S12 a S14'],period)+
- stat([['Avaliações',a.length],['Desvios',total],['Nota média',fmt(a.reduce((s,r)=>s+r[2],0)/a.length)],['Meta ilustrativa','9,0']])+
- grid(card('Evolução das notas',a.length>1?lineChart(a.map(r=>r[1]),a.map(r=>r[2])):row(a[0][1],a[0][0],pill(fmt(a[0][2]))))+card('Desvios por processo',['Estoque','Expedição','Recebimento'].map((l,k)=>row(l,bar(counts[k],total),'<b>'+counts[k]+'</b>')).join('')))+
- grid(card('Indicadores relacionados',['Retrabalho','Tempo de preparação','Tempo de espera'].map((x,k)=>'<details class="line"><summary>'+x+' · '+counts[k]+' registros</summary>'+['Conferir erros de endereçamento no estoque.','Verificar nova separação de volumes na expedição.','Comparar a fila de recebimento com o horário das chegadas.'][k]+'</details>').join('')),'stack')
+ case 'pair':{
+  const x=pickLeader(),l=leaders[x],m=leaders[i]
+  if(x===i||l.a!==m.a||l.t!==m.t)return
+  const a=team(x),b=team(i)
+  if(a.includes(i)){a.splice(a.indexOf(i),1);return finish('Vínculo removido. Indicações preservadas.')}
+  if(covered(x)!=null&&covered(i)!=null)return warn('As duas equipes já têm indicações registradas.')
+  const both=[...a,...b]
+  for(let n=pairs.length-1;n>=0;n--)if(pairs[n]===a||pairs[n]===b)pairs.splice(n,1)
+  pairs.push(both);return finish('Vínculo criado para o 5S.')
  }
- return heading('Como somos auditados','Consulte o padrão e a evidência esperada.')+grid(actions.map(t=>card(t.area,'<h3>'+t.title+'</h3><p class="sub">'+t.target+'</p>'+note('<b>Como auditar</b><br>Observe uma posição em uso e confira a correspondência entre o material e a identificação.'))).join(''))
-}
-function update(k,i,j){
- if(k==='progress')progress=i
- if(k==='role'){role=i;filter=i?4:1}
- if(k==='status')filter=i
- if(k==='kind')kind=i
- if(k==='period')period=i
- if(['review','return','send'].includes(k)){
-  const t=actions[i],sending=k==='send'
-  if(sending?(role!==j+1||![0,3].includes(t.s[j])):(role||t.s[j]!==1))return
-  const value=$((sending?'#note':'#feedback')+i+'-'+j).value.trim()
-  if(sending){t.notes[j]=value||'Correção registrada.';t.proof[j]=1;t.s[j]=1;filter=1;message='Evidências enviadas. Volte para Qualidade para conferir.'}
-  else{t.s[j]=k==='return'?3:2;t.feedback[j]=value||(k==='return'?'Inclua a evidência da correção no posto.':'');message=people[j]+(k==='review'?' · Retorno aprovado.':' · Ajuste solicitado.')}
+ case 'editPlan':if(admin())planEdit(i);return
+ case 'savePlan':if(admin())savePlan(i);return
+ case 'disable':if(admin())leaders[i].active=!leaders[i].active;break
  }
+ render()
 }
+document.addEventListener('click',event=>{
+ const target=event.target.closest('[data-do]')
+ if(target)act(target.dataset.do)
+ else if(event.target===d){const z=d.getBoundingClientRect();if(event.clientX<z.left||event.clientX>z.right||event.clientY<z.top||event.clientY>z.bottom)dismiss()}
+})
+document.addEventListener('change',event=>{
+ const el=event.target,id=el.id
+ if(id==='profile')return switchRole(+el.value)
+ if(id==='olx')return opForm(+el.value,+val('owx'))
+ if(id==='aPlan'){by('planChoices').innerHTML=planChoices(+el.value);return}
+ if(el.matches('select[data-filter]')){
+  f[id]=el.value
+  if(['pt','pl'].includes(id))own=false
+  if(['ifrom','iuntil','qfrom','quntil'].includes(id)&&+f[keyQ('from')]>+f[keyQ('until')]&&f[keyQ('until')])f[keyQ(id.endsWith('from')?'until':'from')]=el.value
+  render()
+ }
+})
+document.addEventListener('input',event=>{
+ const el=event.target,id=el.id
+ if(el.dataset.draft!=null)drafts[el.dataset.draft]={text:by('account').value,minutes:by('minutes').checked,photo:by('photo').checked}
+ if(el.dataset.reply!=null)feedback[el.dataset.reply]=el.value
+ if(el.matches('input[data-filter]')){
+  f[id]=el.value
+  const pos=el.selectionStart;render();by(id).focus({preventScroll:true});by(id).setSelectionRange(pos,pos)
+ }
+})
 render()
-</script></body></html>
+
+</script>
+</body></html>
